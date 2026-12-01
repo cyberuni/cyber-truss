@@ -154,7 +154,11 @@ Two steps turn the links into verdicts above, and neither is a call on a control
   could together deliver it is a judgement across the connection, and a controller
   [sees only its set's inside](#between-sets-within-a-set). It is the workflow's work. A
   criterion above that nothing below was derived from is untraced, and is reported as
-  unevaluated, never as holding.
+  unevaluated, never as holding. A criterion above whose mapped criteria are judged too thin
+  to deliver it gets a **coverage mark** on its link, and the fold reads a marked link as
+  unevaluated, whatever verdicts its criteria below hold. The judgement writes no verdict of
+  its own; the mark is all it leaves. The mark clears when the link is revised and the
+  judgement no longer finds it thin.
 - **Folding is a lookup.** A criterion above takes the worst verdict among the criteria
   mapped to it. Called on the controller above, it would hand over the whole answer and
   ask for no judgement.
@@ -164,17 +168,17 @@ Together they evaluate the connection.
 reads SDD's implementation gate as the discharge of the spec–implementation connection, and
 this is that discharge.
 
-cyber-sdd models the step as a fourth call,
-[Roll-up](https://github.com/cyberuni/cyber-sdd/blob/docs/sdd2-intent-induced-spec/packages/cyber-sdd/skills/spec/references/controller.md#roll-up),
-on the spec set's controller. Its spec skill is the one writer of the verdict record kept
-beside the spec, so the fold runs there. That places the step in one realization; it does
-not add a call that every controller must encode. Reconcile is not its home either: it
-receives a change that landed in the set, and a verdict on the set below is not one.
+cyber-sdd follows the three calls (its decision Q119 O102, which reverses O89). Its feature
+workflow runs the fold and the design gate by script over the functional verdicts and the
+mapping, then sends each design criterion's verdict to the spec controller as a Write, and
+the spec skill records it in the verdict record kept beside the spec. Reconcile is not the
+step's home: it receives a change that landed in the set, and a verdict on the set below is
+not one.
 
 **Status: Thesis** that the handoff has three calls, that the mapping travels up in Write's
-return, and that rolling verdicts up evaluates the connection. **Open:** whether a coverage
-finding counts in the fold, so that a row judged too thin reads as unevaluated rather than
-as its worst verdict. cyber-sdd has the same question before its Council.
+return, and that rolling verdicts up evaluates the connection. **Settled** that a coverage
+finding counts in the fold, as a mark on the link read as unevaluated (cyber-sdd Q118 O99,
+which revises O72).
 
 Ask carries one more contract. **Within one criteria version, the criteria a controller
 derives must not shrink when the criteria it is referred to grow.** It is the monotone
