@@ -229,10 +229,12 @@ is not re-litigated.
 - **Roll-up as a fourth handoff call** (rejected 2026-12-01, [cyber-truss#97](https://github.com/cyberuni/cyber-truss/issues/97)).
   cyber-sdd added Roll-up to its spec controller: it receives the functional verdicts and
   the mapping, and returns each design criterion's worst mapped verdict and the gate result.
-  As a call in the model it hands the controller nothing inside its set and asks it to judge
-  nothing. Its inputs are verdicts reached below and links between two sets' criteria, so it
-  is the evaluation of the connection, which the model already names as the implementation
-  gate's discharge. The judging happens at the lower set's Write. SDD keeps the call as a
+  The mapping going up the rung is real, but it already has a carrier: Write's return, where
+  each derived criterion names the criteria above it was derived from. What is left is not
+  the controller's. Judging whether the mapped criteria cover a criterion above reads both
+  sets, so it is the workflow's work (cyber-sdd puts it with its Oracle for the same reason).
+  The fold is a lookup that asks no judgement. Together they evaluate the connection, which
+  the model already names as the implementation gate's discharge. SDD keeps the call as a
   placement in its own realization.
 - **Roll-up as a case of Reconcile** (rejected 2026-12-01, same issue; cyber-sdd rejected it
   too, O90). Reconcile receives a change that landed in the set. A verdict on the set below
