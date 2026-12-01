@@ -234,8 +234,9 @@ is not re-litigated.
   the controller's. Judging whether the mapped criteria cover a criterion above reads both
   sets, so it is the workflow's work (cyber-sdd puts it with its Oracle for the same reason).
   The fold is a lookup that asks no judgement. Together they evaluate the connection, which
-  the model already names as the implementation gate's discharge. SDD keeps the call as a
-  placement in its own realization.
+  the model already names as the implementation gate's discharge. cyber-sdd first kept the
+  call as a placement in its own realization, then dropped it for the three calls (Q119 O102):
+  its feature workflow runs the fold by script and sends each verdict up as a Write.
 - **Roll-up as a case of Reconcile** (rejected 2026-12-01, same issue; cyber-sdd rejected it
   too, O90). Reconcile receives a change that landed in the set. A verdict on the set below
   is not a change to the set above, so reading it as one stretches what Reconcile means.
