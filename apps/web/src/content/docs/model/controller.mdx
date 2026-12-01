@@ -135,6 +135,48 @@ Three limits hold across all three.
 Every call also returns any change the controller made inside the set beyond what it was
 asked, so the reconciliation report can show it.
 
+### Rolling verdicts up is not a call
+
+Once the sets below have been written and checked, each criterion of the set above still
+needs a verdict. SDD's second generation computes it as a **roll-up**: a design criterion
+takes the worst verdict among the functional criteria mapped to it, and one with nothing
+mapped to it is unevaluated rather than holding. cyber-sdd models this as a fourth call on
+the spec set's controller,
+[Roll-up](https://github.com/cyberuni/cyber-sdd/blob/docs/sdd2-intent-induced-spec/packages/cyber-sdd/skills/spec/references/controller.md#roll-up).
+
+In this model the roll-up is not a call on a controller, and it is not a case of Ask, Write,
+or Reconcile. It is the evaluation of the connection between the two sets.
+
+- **Nothing in it is inside the set above.** It reads verdicts reached in the set below and
+  the links between two sets' criteria. A controller [sees only its set's
+  inside](#between-sets-within-a-set). Called, the controller above would be handed
+  everything the answer needs and would judge nothing, which is the shape of a lookup.
+- **The judging already happened at Write.** The set below was handed references to the
+  criteria above, derived its own criteria from them, and returned whether they are met.
+  The roll-up reads those answers back through the references each derived criterion
+  carries. It adds no judgement.
+- **A verdict across two sets is the state of their connection.** Whether a
+  specification's criterion holds in its implementation is whether the connection between
+  them holds. [Relationship to SDD](/cyber-truss/model/relationship-to-sdd/#sdd-is-the-two-set-instance)
+  already reads SDD's gates as where conformance is evaluated at a connection crossing, and
+  its implementation gate as that connection's discharge. The roll-up is that discharge,
+  and evaluating a connection is the workflow's side of the split.
+
+The roll-up still catches something the Write return alone does not: a criterion above
+that no criterion below was derived from. No controller answered for it, so it is reported
+as unevaluated, never as holding. That is a property of the links, which is why it is
+found where the links are read.
+
+Reconcile is not the home either. It receives a change that landed in the set, and a
+verdict on the set below is not a change to the set above.
+
+SDD can keep Roll-up as a call. Its spec skill is the one writer of the verdict record kept
+beside the spec, so the workflow's evaluation runs inside that skill. That places the step
+in one realization. It does not add a fourth call every controller must encode.
+
+**Status: Thesis** that the handoff has three calls and that rolling verdicts up is the
+evaluation of a connection.
+
 Ask carries one more contract. **Within one criteria version, the criteria a controller
 derives must not shrink when the criteria it is referred to grow.** It is the monotone
 condition that
