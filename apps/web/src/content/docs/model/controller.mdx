@@ -116,7 +116,7 @@ A workflow meets a controller in three ways, and each has its own handoff.
 | Call | The workflow hands over | The controller returns |
 | --- | --- | --- |
 | **Ask** | The run's intent, and the set's current state | The criteria the intent implies for the set, and whether the set holds them, is affected, or is too coarse to hold them |
-| **Write** | Every contribution collected for the set, each with its provenance and intent, references to the criteria of the sets above, and any changed input the workflow reads | The write, whether the criteria are met, and whether the write contradicts the set's standing specification |
+| **Write** | Every contribution collected for the set, each with its provenance and intent, references to the criteria of the sets above, and any changed input the workflow reads | The write, the criteria it derived, each with references to the criteria above it was derived from, whether the criteria are met, and whether the write contradicts the set's standing specification |
 | **Reconcile** | The change that landed in the set, the intent, and references to the criteria of the sets above | What it kept of the change, what it changed, and what it added, any criteria it had to derive itself, and whether the result contradicts the set's standing specification |
 
 Three limits hold across all three.
@@ -134,6 +134,47 @@ Three limits hold across all three.
 
 Every call also returns any change the controller made inside the set beyond what it was
 asked, so the reconciliation report can show it.
+
+### The mapping travels up in Write
+
+Once the sets below have been written and checked, each criterion of the set above still
+needs a verdict. That verdict comes from the criteria below. A controller derives its set's
+criteria from the criteria it is referred to, and the relation is n-to-n: one criterion
+above can be met by several below, and one below can serve several above. The links
+between them are the **mapping**, and it is how a verdict reaches the rung above.
+
+The mapping goes up in Write's return. Each criterion the controller derived carries the
+references it was derived from, so the workflow receives the links together with the write
+and never has to reconstruct them. The links belong to neither set. No set below owns a
+criterion above, so the workflow keeps them.
+
+Two steps turn the links into verdicts above, and neither is a call on a controller.
+
+- **Judging coverage reads both sets.** Whether the criteria mapped to a criterion above
+  could together deliver it is a judgement across the connection, and a controller
+  [sees only its set's inside](#between-sets-within-a-set). It is the workflow's work. A
+  criterion above that nothing below was derived from is untraced, and is reported as
+  unevaluated, never as holding.
+- **Folding is a lookup.** A criterion above takes the worst verdict among the criteria
+  mapped to it. Called on the controller above, it would hand over the whole answer and
+  ask for no judgement.
+
+Together they evaluate the connection.
+[Relationship to SDD](/cyber-truss/model/relationship-to-sdd/#sdd-is-the-two-set-instance)
+reads SDD's implementation gate as the discharge of the spec–implementation connection, and
+this is that discharge.
+
+cyber-sdd models the step as a fourth call,
+[Roll-up](https://github.com/cyberuni/cyber-sdd/blob/docs/sdd2-intent-induced-spec/packages/cyber-sdd/skills/spec/references/controller.md#roll-up),
+on the spec set's controller. Its spec skill is the one writer of the verdict record kept
+beside the spec, so the fold runs there. That places the step in one realization; it does
+not add a call that every controller must encode. Reconcile is not its home either: it
+receives a change that landed in the set, and a verdict on the set below is not one.
+
+**Status: Thesis** that the handoff has three calls, that the mapping travels up in Write's
+return, and that rolling verdicts up evaluates the connection. **Open:** whether a coverage
+finding counts in the fold, so that a row judged too thin reads as unevaluated rather than
+as its worst verdict. cyber-sdd has the same question before its Council.
 
 Ask carries one more contract. **Within one criteria version, the criteria a controller
 derives must not shrink when the criteria it is referred to grow.** It is the monotone

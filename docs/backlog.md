@@ -226,6 +226,19 @@ is not re-litigated.
   in one hand, and by then the border run has put a question to the design lead. The difference
   being detected is whether a fact of the diff is what the change was *for* or a by-product of
   how it was made, which is knowable to whoever made the change and not from the artifacts.
+- **Roll-up as a fourth handoff call** (rejected 2026-12-01, [cyber-truss#97](https://github.com/cyberuni/cyber-truss/issues/97)).
+  cyber-sdd added Roll-up to its spec controller: it receives the functional verdicts and
+  the mapping, and returns each design criterion's worst mapped verdict and the gate result.
+  The mapping going up the rung is real, but it already has a carrier: Write's return, where
+  each derived criterion names the criteria above it was derived from. What is left is not
+  the controller's. Judging whether the mapped criteria cover a criterion above reads both
+  sets, so it is the workflow's work (cyber-sdd puts it with its Oracle for the same reason).
+  The fold is a lookup that asks no judgement. Together they evaluate the connection, which
+  the model already names as the implementation gate's discharge. SDD keeps the call as a
+  placement in its own realization.
+- **Roll-up as a case of Reconcile** (rejected 2026-12-01, same issue; cyber-sdd rejected it
+  too, O90). Reconcile receives a change that landed in the set. A verdict on the set below
+  is not a change to the set above, so reading it as one stretches what Reconcile means.
 - **A span-level yield rule is inert on fiction and on the border** (noted 2026-09-27). *A
   workflow whose span contains no use-case-authoring set can only yield* fires in neither. In
   fiction every set authors use cases, because every set is upstream in some declared workflow:
