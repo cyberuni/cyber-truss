@@ -80,6 +80,7 @@ documentation are raised and discharged out-of-band.
 | [Canonical execution](/cyber-truss/model/canonical-execution/) | How confluence is bought: distill, ask the controllers above, replay, reconcile |
 | [Three layers](/cyber-truss/model/layers/) | Intent, criteria and behavior: what moves, where each stands, and the layer the claim sits at |
 | [Relationship to SDD](/cyber-truss/model/relationship-to-sdd/) | SDD as the two-set instance of this model |
+| [Relationship to co-design theory](/cyber-truss/model/relationship-to-co-design/) | Where the model rests on Monotone Co-Design Theory and constraint propagation, and where it goes further |
 | [Formal workflows](/cyber-truss/model/workflows/) | Staged processes across eight fields, and the four parameters they all reduce to |
 | [Waterfall in the model](/cyber-truss/model/workflows/waterfall/) | One of them worked in full, and the half of it that turns out to be unnecessary |
 | [Open questions](/cyber-truss/model/open-questions/) | What is unresolved, and what breaks if it resolves badly |
