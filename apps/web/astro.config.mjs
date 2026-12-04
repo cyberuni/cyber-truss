@@ -32,6 +32,7 @@ export default defineConfig({
 						{ label: 'Canonical execution', link: '/model/canonical-execution/' },
 						{ label: 'Three layers', link: '/model/layers/' },
 						{ label: 'Relationship to SDD', link: '/model/relationship-to-sdd/' },
+						{ label: 'Relationship to co-design theory', link: '/model/relationship-to-co-design/' },
 						{
 							label: 'Formal workflows',
 							items: [
