@@ -122,7 +122,6 @@ pnpm web dev                  # run the docs site locally
 ```
 packages/cyber-truss/   the npm package and the plugin root
 apps/web/               Astro + Starlight docs site, deployed to GitHub Pages
-docs/adr/               architecture decision records
 scripts/                repo maintenance scripts
 ```
 
