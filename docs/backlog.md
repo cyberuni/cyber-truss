@@ -63,9 +63,9 @@ Not scheduled work — questions that block the items below and are the user's c
    - **Neither** — accept that outbound blast is unknowable and gate on *"this
      artifact is consumed by parties this repo cannot name"* rather than on a list.
      Weaker signal, zero infrastructure, and it is enough to stop a merge.
-4. **Does adopting axi/TOON supersede ADR 0001?** TOON on stdout is agreed; the ADR's
-   "structured `--json`" consequence has not been formally superseded or amended.
-   Blocks C2, C3.
+4. **Does adopting axi/TOON retire the `--json` convention?** TOON on stdout is agreed;
+   the "structured `--json`" convention in `AGENTS.md` (*Agent-friendly output*) has not
+   been formally amended. Blocks C2, C3.
 
 Also outstanding: a system plan redone against the narrowed scope — *setup and update of
 truss in a repo*, with capability negotiation removed. The earlier plan was drafted
@@ -309,10 +309,12 @@ Discovery by a `truss` key in a dependency's `package.json`; the Agent Plugins m
 is closed, so probes cannot be a plugin component type. Open: whether an
 `.agents/universal-plugin.json` entry is wanted for consistency with SDD/ACED/Quill.
 
-**C2. ADR: adopt axi/TOON — supersedes part of ADR 0001.** `docs/adr/0001` commits to
-"structured `--json`"; axi puts TOON on stdout and keeps JSON internal, so there is no
-flag to negotiate and the machine interface *is* the default output. Needs an amending
-or superseding ADR, not a quiet change.
+**C2. Adopt axi/TOON — amends the `--json` convention.** `AGENTS.md` (*Agent-friendly
+output*) commits to structured `--json`, handled in `src/output.ts`. The commitment
+first appeared in ADR 0001, which was deleted in 550dc57; no decision record holds it
+now. axi puts TOON on stdout and keeps JSON internal, so there is no flag to negotiate
+and the machine interface *is* the default output. Needs an explicit amendment to that
+convention, not a quiet change.
 
 **C3. Rewrite `src/output.ts`.** Consequence of C2: TOON becomes the readable rendering,
 so the `readable` thunk loses its reason to exist and `output(data)` serializes once.
