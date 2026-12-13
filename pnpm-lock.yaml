@@ -210,8 +210,8 @@ importers:
         specifier: ^2.10.8
         version: 2.10.10
       universal-plugin:
-        specifier: 0.24.2
-        version: 0.24.2
+        specifier: 0.25.0
+        version: 0.25.0
 
   apps/web:
     dependencies:
@@ -2277,6 +2277,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -3198,8 +3199,8 @@ packages:
   unist-util-visit@5.1.0:
     resolution: {integrity: sha512-m+vIdyeCOpdr/QeQCu2EzxX/ohgS8KbnPDgFni4dQsfSCtpz8UqDyY5GjRru8PDKuYn7Fq19j1CQ+nJSsGKOzg==}
 
-  universal-plugin@0.24.2:
-    resolution: {integrity: sha512-Z6i33SlKv9X7n+1KxD5e6Q2hDMhWjXE0Gb45yaF1zfvQxeFnqGr567Lk2iiQMAy/86ABG9JzdFC4erH2Z1w1Tg==}
+  universal-plugin@0.25.0:
+    resolution: {integrity: sha512-T63/kSzupKEcnSogVyPDU22hupZtc89Zzlab8ePOk2paJNTw+i+qccR4Zt0EuX2rP8K1I0LZfFNM16cLk1AieA==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -6271,7 +6272,7 @@ snapshots:
       unist-util-is: 6.0.1
       unist-util-visit-parents: 6.0.2
 
-  universal-plugin@0.24.2:
+  universal-plugin@0.25.0:
     dependencies:
       '@repobuddy/upx': 0.2.0
       rolldown: 1.3.4
