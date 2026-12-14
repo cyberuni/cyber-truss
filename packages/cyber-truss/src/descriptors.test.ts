@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { TrussError } from './cli-error.js'
 import { listDescriptors } from './descriptors.js'
+import { LOCK_PATH } from './lock.js'
 import { createTestRepo, implementWorkflow, specController } from './test-repo.js'
 
 let repo: ReturnType<typeof createTestRepo>
@@ -33,6 +34,7 @@ describe(listDescriptors.name, () => {
 			'truss/workflows/implement-workflow.json': implementWorkflow,
 			'truss/controllers/spec-controller.json': specController,
 		})
+		repo.sync()
 
 		const result = listDescriptors(root)
 
@@ -88,14 +90,19 @@ describe(listDescriptors.name, () => {
 	})
 
 	it('reports a plugin that does not resolve, and still lists the others', () => {
-		declare({ plugins: { gone: { npm: 'not-installed' } }, workflows: ['gone:x', 'sdd:implement-workflow'] })
+		declare({ workflows: ['sdd:implement-workflow'] })
 		installPlugin('sdd', { 'truss/workflows/implement-workflow.json': implementWorkflow })
+		repo.sync()
+		declare({ plugins: { gone: { npm: 'not-installed' } }, workflows: ['gone:x', 'sdd:implement-workflow'] })
 
 		const result = listDescriptors(root)
 
 		expect(result.descriptors.map((d) => d.id)).toEqual(['sdd:implement-workflow'])
 		expect(result.problems).toEqual([
-			{ plugin: 'gone', message: 'package not-installed is not installed (no node_modules/not-installed found)' },
+			{
+				plugin: 'gone',
+				message: `package not-installed is not installed (no node_modules/not-installed found) and is not in ${LOCK_PATH}`,
+			},
 		])
 	})
 
@@ -112,6 +119,7 @@ describe(listDescriptors.name, () => {
 
 		expect(result.descriptors.map((d) => d.id)).toEqual(['sdd:implement-workflow'])
 		expect(result.problems).toEqual([
+			{ plugin: 'sdd', message: `not in ${LOCK_PATH}; run truss sync to record it` },
 			{ plugin: 'sdd', path: 'truss/controllers/no-holds.json', message: '`holds` must be a set name' },
 			{ plugin: 'sdd', path: 'truss/workflows/bad-roles.json', message: '`reads` must be a list of set names' },
 			{ plugin: 'sdd', path: 'truss/workflows/broken.json', message: 'not valid JSON' },
@@ -123,6 +131,7 @@ describe(listDescriptors.name, () => {
 		installPlugin('sdd', { 'truss/workflows/w.json': { ...implementWorkflow, schemaVersion: 2 } })
 
 		expect(listDescriptors(root).problems).toEqual([
+			{ plugin: 'sdd', message: `not in ${LOCK_PATH}; run truss sync to record it` },
 			{ plugin: 'sdd', path: 'truss/workflows/w.json', message: 'unsupported schemaVersion 2' },
 		])
 	})
@@ -130,6 +139,7 @@ describe(listDescriptors.name, () => {
 	it('ignores files that are not JSON in a descriptor folder', () => {
 		declare({ workflows: ['sdd:w'] })
 		installPlugin('sdd', { 'truss/workflows/w.json': implementWorkflow, 'truss/workflows/README.md': '# notes' })
+		repo.sync()
 
 		expect(listDescriptors(root)).toMatchObject({ problems: [], descriptors: [{ id: 'sdd:w' }] })
 	})
@@ -151,6 +161,7 @@ describe('truss descriptors', () => {
 			'truss/workflows/implement-workflow.json': implementWorkflow,
 			'truss/controllers/spec-controller.json': specController,
 		})
+		repo.sync()
 
 		const { result, log } = run('--json', 'descriptors')
 		await result
@@ -180,6 +191,7 @@ describe('truss descriptors', () => {
 			'truss/workflows/implement-workflow.json': implementWorkflow,
 			'truss/controllers/spec-controller.json': specController,
 		})
+		repo.sync()
 
 		const { result, log } = run('descriptors')
 		await result
@@ -224,9 +236,9 @@ describe('truss descriptors', () => {
 
 		expect(error).toBeInstanceOf(TrussError)
 		expect((error as TrussError).exitCode).toBe(1)
-		expect((error as TrussError).message).toBe('2 descriptor problems found')
+		expect((error as TrussError).message).toBe('3 descriptor problems found')
 		const printed = JSON.parse(log.mock.calls[0]?.[0])
 		expect(printed.items.map((d: { id: string }) => d.id)).toEqual(['sdd:implement-workflow'])
-		expect(printed.problems).toHaveLength(2)
+		expect(printed.problems).toHaveLength(3)
 	})
 })

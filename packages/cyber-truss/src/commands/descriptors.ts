@@ -1,7 +1,8 @@
 import type { Command } from 'commander'
 import { TrussError } from '../cli-error.js'
-import { DECLARATION_PATH, type Descriptor, type DescriptorProblem, listDescriptors } from '../descriptors.js'
+import { listDescriptors } from '../descriptors.js'
 import { output, printEmpty } from '../output.js'
+import { DECLARATION_PATH, type Descriptor, type DescriptorProblem } from '../plugins.js'
 
 export function registerDescriptors(program: Command): void {
 	program

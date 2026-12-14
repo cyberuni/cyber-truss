@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
-import { type Descriptor, type DescriptorProblem, findDeclaration, listDescriptors } from './descriptors.js'
+import { listDescriptors } from './descriptors.js'
+import { type Descriptor, type DescriptorProblem, findDeclaration } from './plugins.js'
 
 /**
  * Validates the repository's declaration against the rules of the declaration page
@@ -66,6 +67,7 @@ export function validateDeclaration(cwd: string): DeclarationValidation | undefi
 	const checker = new Checker(descriptors, descriptorProblems)
 	for (const { at, key } of findDuplicateKeys(text)) checker.add(at, `duplicate key "${key}"`)
 	checker.declaration(raw)
+	checker.pluginProblems()
 
 	return {
 		path,
@@ -82,6 +84,8 @@ class Checker {
 	readonly problems: DeclarationProblem[] = []
 	private sets = new Set<string>()
 	private localControllers = new Set<string>()
+	/** Plugin-level problems already carried by an unknown-id message, so each is reported once. */
+	private reported = new Set<DescriptorProblem>()
 
 	constructor(
 		private readonly descriptors: Descriptor[],
@@ -90,6 +94,17 @@ class Checker {
 
 	add(at: string, message: string) {
 		this.problems.push({ at, message })
+	}
+
+	/**
+	 * Plugin-level problems no unknown id carried: an installed plugin the lock does not
+	 * record, or a locked plugin the declaration no longer names. The descriptors still
+	 * resolve, so nothing else would report them.
+	 */
+	pluginProblems() {
+		for (const p of this.descriptorProblems) {
+			if (p.path === undefined && !this.reported.has(p)) this.add('', `plugin ${p.plugin}: ${p.message}`)
+		}
 	}
 
 	declaration(raw: unknown) {
@@ -238,6 +253,7 @@ class Checker {
 		const ofPlugin = this.descriptorProblems.filter((p) => p.plugin === plugin)
 		const unresolved = ofPlugin.find((p) => p.path === undefined)
 		const malformed = ofPlugin.find((p) => p.path === file)
+		if (unresolved) this.reported.add(unresolved)
 		if (unresolved) this.add(at, `unknown ${kind} "${id}": plugin ${plugin} did not resolve: ${unresolved.message}`)
 		else if (malformed)
 			this.add(at, `unknown ${kind} "${id}": its descriptor ${file} is malformed: ${malformed.message}`)

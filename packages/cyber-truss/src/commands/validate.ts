@@ -2,8 +2,8 @@ import { relative } from 'node:path'
 import type { Command } from 'commander'
 import { TrussError } from '../cli-error.js'
 import { type DeclarationProblem, validateDeclaration } from '../declaration.js'
-import { DECLARATION_PATH } from '../descriptors.js'
 import { output } from '../output.js'
+import { DECLARATION_PATH } from '../plugins.js'
 
 export function registerValidate(program: Command): void {
 	program

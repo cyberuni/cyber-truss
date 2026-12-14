@@ -2,8 +2,9 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { vi } from 'vitest'
-import { DECLARATION_PATH } from './descriptors.js'
+import { syncLock } from './lock.js'
 import { setOutputFormat } from './output.js'
+import { DECLARATION_PATH } from './plugins.js'
 import { createProgram } from './program.js'
 
 /**
@@ -31,6 +32,11 @@ export function createTestRepo(prefix: string) {
 		installPlugin(pkg: string, files: Record<string, unknown>) {
 			write(`node_modules/${pkg}/package.json`, { name: pkg, version: '1.0.0' })
 			for (const [path, content] of Object.entries(files)) write(`node_modules/${pkg}/${path}`, content)
+		},
+		/** Records the installed plugins in the lock, as `truss sync` does; fails the test on a problem. */
+		sync() {
+			const { problems } = syncLock(root)
+			if (problems.length > 0) throw new Error(`sync failed: ${JSON.stringify(problems)}`)
 		},
 		/** Runs `truss <args>` with `cwd` (default: the repo root) as the working folder. */
 		run(args: string[], cwd: string = root) {
