@@ -28,7 +28,10 @@ export function output(data: unknown, readable: () => string): void {
 /**
  * An empty result names what was empty (`0 members found`) rather than printing a
  * blank line, so a caller can tell "nothing matched" from "the command did nothing".
+ * A `hint` says what would make the result non-empty.
  */
-export function printEmpty(entity: string): void {
-	output({ count: 0, entity, items: [] }, () => `0 ${entity} found`)
+export function printEmpty(entity: string, hint?: string): void {
+	output(hint ? { count: 0, entity, items: [], hint } : { count: 0, entity, items: [] }, () =>
+		hint ? `0 ${entity} found\n${hint}` : `0 ${entity} found`,
+	)
 }
