@@ -1,0 +1,48 @@
+---
+title: Golden eval corpus declared as a set
+description: A curated corpus of eval cases is declared like any other artifact-set, with a pin and a controller. No corpus-specific feature exists.
+sidebar:
+  order: 9
+---
+
+import { Code } from '@astrojs/starlight/components'
+import declaration from '../../../../../../packages/cyber-truss/src/fixtures/golden-corpus.declaration.json?raw'
+
+:::note[Partly built]
+The declaration on this page is real: `truss validate` accepts it, and a test checks that it
+does. Running the evals and holding the connection are not built.
+:::
+
+A repository ships a skill, `triage`, and keeps a golden corpus: eval cases taken from real
+use, stored as JSON Lines under `evals/golden/`. The question is what the registry needs to
+know about a corpus. It needs nothing it does not already know about any other set.
+
+## The declaration
+
+<Code code={declaration} lang="json" title=".agents/truss/declaration.json" />
+
+This file is the test fixture `packages/cyber-truss/src/fixtures/golden-corpus.declaration.json`.
+`pnpm ct test` validates it against stub plugins that supply the workflow and the two
+controllers it names, so the page and the test cannot drift apart.
+
+## Why no corpus feature is needed
+
+The corpus is a set because it has the four things a set has. Its members are a glob over
+data files. Its controller, `agentkit:eval-controller`, is the one that holds it. Its
+[pin](/cyber-truss/model/declaration/#pins) records the version the team has accepted, and a
+pinned set whose members no longer match is a strain its controller reports. A corpus that
+drifts is therefore found the same way a spec that drifts is found.
+
+The skill it grades is a second set, and the link between them is a
+[connection](/cyber-truss/model/connections/). The connection states what must hold: every
+case in the corpus is one the skill passes. A change to either side strains the other, which
+is what a connection is for.
+
+The eval workflow reads the corpus through `bind`, which renames the set the descriptor
+calls `corpus` to this repository's `golden-corpus`. Nothing in the declaration is special
+to evals. A different data set, such as fixtures or a benchmark, declares the same way.
+
+## Out of scope
+
+Running the evals, and promoting a case from real use into the corpus, are workflows a
+plugin ships. This page only shows that the corpus can be declared.
