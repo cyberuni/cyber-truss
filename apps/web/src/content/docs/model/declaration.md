@@ -3,8 +3,9 @@ title: Declaration
 description: Where a repository declares its lattice, what a plugin ships to describe its workflows and controllers, and how truss finds and locks them
 ---
 
-:::caution[Design, not implementation]
-Nothing described here is built. See [the model overview](/cyber-truss/model/).
+:::caution[Partly built]
+`truss init`, `truss validate`, and `truss descriptors` implement the declaration and the npm
+route for descriptors. The harness routes and the lock file are not built yet.
 :::
 
 ## Two records, two writers
@@ -29,6 +30,9 @@ new source.
 
 The declaration is its own committed file, `.agents/truss/declaration.json`. It is JSON, with a
 `$schema` URL that editors use to validate and complete it, and a `schemaVersion` integer.
+`truss init` writes an empty one at the repository root, and `truss validate` checks it. The
+[JSON Schema](https://cyberuni.github.io/cyber-truss/schemas/declaration.v1.json) checks its
+shape; `truss validate` also checks every id against the installed descriptors.
 
 The `.agents/truss/` folder holds every file of the repository's own that `truss` reads or
 writes: the declaration, and the [lock file](#the-lock-file) beside it.
