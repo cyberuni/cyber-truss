@@ -3,8 +3,8 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { TrussError } from './cli-error.js'
 import { validateDeclaration } from './declaration.js'
-import { DECLARATION_PATH } from './descriptors.js'
 import { EMPTY_DECLARATION } from './init.js'
+import { DECLARATION_PATH } from './plugins.js'
 import { createTestRepo } from './test-repo.js'
 
 let repo: ReturnType<typeof createTestRepo>

@@ -2,9 +2,9 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import type { Command } from 'commander'
 import { TrussError } from '../cli-error.js'
-import { DECLARATION_PATH, findDeclaration } from '../descriptors.js'
 import { EMPTY_DECLARATION } from '../init.js'
 import { output } from '../output.js'
+import { DECLARATION_PATH, findDeclaration } from '../plugins.js'
 import { findRepositoryRoot } from '../repository.js'
 
 export function registerInit(program: Command): void {

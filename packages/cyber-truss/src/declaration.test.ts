@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { TrussError } from './cli-error.js'
 import { DECLARATION_KEYS, validateDeclaration } from './declaration.js'
+import { LOCK_PATH } from './lock.js'
 import { createTestRepo, implementWorkflow, specController } from './test-repo.js'
 
 let repo: ReturnType<typeof createTestRepo>
@@ -79,6 +80,7 @@ describe(validateDeclaration.name, () => {
 			workflows: ['sdd:implement-workflow', { id: 'cyber-agentkit:eval-workflow', bind: { corpus: 'golden-corpus' } }],
 			connections: [{ between: ['spec', 'code'], holds: 'every criterion in spec is met by code' }],
 		})
+		repo.sync()
 
 		expect(problems()).toEqual([])
 	})
@@ -86,6 +88,7 @@ describe(validateDeclaration.name, () => {
 	it('accepts a set whose members match nothing, since declaring it is intent', () => {
 		installSdd()
 		repo.declare({ plugins: sdd, artifactSets: { spec: { ...specSet, members: ['nowhere/**/*.md'] } } })
+		repo.sync()
 
 		expect(problems()).toEqual([])
 	})
@@ -119,6 +122,7 @@ describe(validateDeclaration.name, () => {
 				"spec": ${JSON.stringify(specSet)}
 			} }`,
 		)
+		repo.sync()
 
 		expect(problems()).toEqual([{ at: 'artifactSets', message: 'duplicate key "spec"' }])
 	})
@@ -126,6 +130,7 @@ describe(validateDeclaration.name, () => {
 	it('reports an unknown axis, naming it', () => {
 		installSdd()
 		repo.declare({ plugins: sdd, artifactSets: { spec: { ...specSet, axis: 'sideways' } } })
+		repo.sync()
 
 		expect(problems()).toEqual([
 			{
@@ -141,6 +146,7 @@ describe(validateDeclaration.name, () => {
 			plugins: sdd,
 			artifactSets: { spec: { ...specSet, members: 'src/**', pin: { hash: 'md5:1' } } },
 		})
+		repo.sync()
 
 		expect(problems()).toEqual([
 			{ at: 'artifactSets.spec.members', message: 'members must be a list of globs' },
@@ -154,6 +160,7 @@ describe(validateDeclaration.name, () => {
 	it('reports a controller no installed plugin supplies, naming it', () => {
 		installSdd()
 		repo.declare({ plugins: sdd, artifactSets: { spec: { ...specSet, controller: 'sdd:nope' } } })
+		repo.sync()
 
 		expect(problems()).toEqual([
 			{
@@ -177,6 +184,7 @@ describe(validateDeclaration.name, () => {
 	it('reports a workflow named where a controller belongs', () => {
 		installSdd()
 		repo.declare({ plugins: sdd, artifactSets: { spec: { ...specSet, controller: 'sdd:implement-workflow' } } })
+		repo.sync()
 
 		expect(problems()).toEqual([
 			{
@@ -217,9 +225,45 @@ describe(validateDeclaration.name, () => {
 		expect(problems()).toEqual([{ at: 'controllers.tsc', message: 'a local controller needs skill or command' }])
 	})
 
+	it('reports an installed plugin the lock does not record', () => {
+		installSdd()
+		repo.declare({ plugins: sdd, artifactSets: { spec: specSet } })
+
+		expect(problems()).toEqual([{ at: '', message: `plugin sdd: not in ${LOCK_PATH}; run truss sync to record it` }])
+	})
+
+	it('reports a locked plugin the declaration no longer names', () => {
+		installSdd()
+		repo.declare({ plugins: sdd, artifactSets: { spec: specSet } })
+		repo.sync()
+		repo.declare({})
+
+		expect(problems()).toEqual([
+			{
+				at: '',
+				message: `plugin sdd: in ${LOCK_PATH} but the declaration no longer names it; run truss sync to drop it`,
+			},
+		])
+	})
+
+	it('reports drift once, through the id it leaves unresolved', () => {
+		installSdd()
+		repo.declare({ plugins: sdd, artifactSets: { spec: specSet } })
+		repo.sync()
+		repo.installPlugin('cyber-sdd-2', { 'truss/controllers/spec-controller.json': { ...specController, holds: 'x' } })
+
+		expect(problems()).toEqual([
+			{
+				at: 'artifactSets.spec.controller',
+				message: `unknown controller "sdd:spec-controller": plugin sdd did not resolve: installed descriptors differ from ${LOCK_PATH}; run truss sync to record them`,
+			},
+		])
+	})
+
 	it('reports a workflow no installed plugin supplies, naming it', () => {
 		installSdd()
 		repo.declare({ plugins: sdd, workflows: ['sdd:nope'] })
+		repo.sync()
 
 		expect(problems()).toEqual([
 			{ at: 'workflows[0]', message: 'unknown workflow "sdd:nope": plugin sdd supplies no such workflow' },
@@ -233,6 +277,7 @@ describe(validateDeclaration.name, () => {
 			artifactSets: { spec: specSet, code: codeSet },
 			workflows: ['sdd:implement-workflow', { id: 'sdd:implement-workflow' }],
 		})
+		repo.sync()
 
 		expect(problems()).toEqual([
 			{ at: 'workflows[1]', message: 'workflow "sdd:implement-workflow" is listed more than once' },
@@ -242,6 +287,7 @@ describe(validateDeclaration.name, () => {
 	it('reports a set a workflow names that is neither declared nor bound', () => {
 		installSdd()
 		repo.declare({ plugins: sdd, artifactSets: { spec: specSet }, workflows: ['sdd:implement-workflow'] })
+		repo.sync()
 
 		expect(problems()).toEqual([
 			{
@@ -256,6 +302,7 @@ describe(validateDeclaration.name, () => {
 		repo.declare({
 			workflows: [{ id: 'cyber-agentkit:eval-workflow', bind: { corpus: 'golden', extra: 'golden' } }],
 		})
+		repo.sync()
 
 		expect(problems()).toEqual([
 			{
@@ -276,6 +323,7 @@ describe(validateDeclaration.name, () => {
 			artifactSets: { spec: specSet },
 			connections: [{ between: ['spec', 'docs'], holds: 'docs describe the spec' }],
 		})
+		repo.sync()
 
 		expect(problems()).toEqual([
 			{ at: 'connections[0].between', message: 'set "docs" is not declared in artifactSets' },
