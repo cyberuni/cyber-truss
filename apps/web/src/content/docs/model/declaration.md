@@ -4,8 +4,9 @@ description: Where a repository declares its lattice, what a plugin ships to des
 ---
 
 :::caution[Partly built]
-`truss init`, `truss validate`, and `truss descriptors` implement the declaration and the npm
-route for descriptors. The harness routes and the lock file are not built yet.
+`truss init`, `truss validate`, `truss descriptors`, and `truss sync` implement the
+declaration, the npm and Claude Code routes, and the lock file. Codex and Copilot CLI have no
+route yet.
 :::
 
 ## Two records, two writers
@@ -208,8 +209,8 @@ strain its controller reports. `truss` rewrites a pin only on an explicit comman
 A golden eval corpus is an ordinary set with a pin, as in the example. Nothing in the
 declaration is specific to it.
 
-A pin belongs in the declaration, not in the [lock file](#the-lock-file). The lock is
-rewritten on every resolve. Moving a pin is a team decision, and it should show in review.
+A pin belongs in the declaration, not in the [lock file](#the-lock-file). `truss sync`
+rewrites the lock as a whole. Moving a pin is a team decision, and it should show in review.
 
 **Status: Settled.** Optional and additive.
 
@@ -345,10 +346,18 @@ Routes are tried in order:
 1. **npm.** Node resolution from the repository root finds `node_modules/<package>`, using
    the `plugins` map for the package name. This is the primary route, and the only one whose
    record already lives in the repository, in the package manager's lockfile.
-2. **Harness install records.** A harness's list command or its install record gives the
-   path of the one version in use. Claude Code, Codex, and Copilot CLI each keep one.
+2. **Claude Code's install record.** `plugins/installed_plugins.json` in Claude Code's config
+   folder (`$CLAUDE_CONFIG_DIR`, or `~/.claude`) maps `<name>@<marketplace>` to install
+   records, and a user-scope record gives the path of the one version in use. Project and
+   local scope records are not read, since their shape is unverified. When two marketplaces
+   install the same name, `truss` reports it rather than pick one.
 3. **The lock file.** A plugin no route resolves is read from the
-   [lock file](#the-lock-file). Cursor falls through to here.
+   [lock file](#the-lock-file).
+
+Codex, Copilot CLI, and Cursor have no route, so a plugin they install is read from the
+lock. Codex's plugin list and its `config.toml` give no install path, only a cache layout,
+and reading a path off that layout is scanning by another name. Copilot CLI's install record
+could not be verified, and Cursor documents none.
 
 `truss` never scans a harness's plugin cache. Cache paths change with every version, and a
 cache can hold several versions of one plugin, some of them stale.
@@ -387,8 +396,7 @@ There is one entry per plugin the declaration uses. An installed plugin the repo
 not use never enters the file.
 
 - `version` is the plugin's resolved version.
-- `route` is how the plugin was resolved. `kind` is `npm`, `claude-code`, `codex`, or
-  `copilot-cli`. `locator` is what that route looks the plugin up by: an npm package name,
+- `route` is how the plugin was resolved. `kind` is `npm` or `claude-code`. `locator` is what that route looks the plugin up by: an npm package name,
   or a marketplace install key where it differs from the manifest name. It is never an
   absolute path, which differs per machine.
 - `descriptorHash` is a sha256 over the sorted relative paths and bytes of the files under
@@ -398,8 +406,35 @@ not use never enters the file.
 
 The copied descriptors let `truss` run from the lock alone, with nothing installed, as in CI
 or on a fresh clone. A hash alone would show that something changed, not what a workflow
-reads. When an installed copy is present, `truss` compares its hash with the lock's and
-reports drift instead of silently using either one.
+reads. The lock copies every descriptor a used plugin ships, not only the enabled ones: the
+hash covers the whole `truss/` folder, and enabling another workflow of a locked plugin stays
+an edit to the declaration alone.
 
-**Status: Settled.** The separate, `truss`-owned file and copying the descriptors in are
-load-bearing. The entry fields are cheap to change.
+### One writer
+
+`truss sync` is the only command that writes the lock. It records each declared plugin
+installed here, keeps the entry of one that is not installed here, drops one the declaration
+no longer names, and writes nothing when any plugin has a problem.
+
+Every other command reads the lock and never writes it. For each plugin the declaration
+names:
+
+| Installed here | In the lock | Result |
+| --- | --- | --- |
+| Yes, same `descriptorHash` | Yes | The installed descriptors |
+| Yes, different `descriptorHash` | Yes | Drift: reported, and neither copy is used |
+| Yes | No | The installed descriptors, reported as not in the lock |
+| No | Yes | The lock's copy |
+| No | No | Reported as unresolved |
+
+A locked plugin the declaration no longer names is reported too. Each report names
+`truss sync` as the fix. After a plugin upgrade, the lock's diff in review shows what its
+workflows now read and own.
+
+A command that rewrote the lock as it read would overwrite the lock with whatever is
+installed, which is the silent choice drift reporting exists to prevent, and a CI check
+could never fail on drift.
+
+**Status: Settled.** The separate, `truss`-owned file, copying the descriptors in, and
+`truss sync` as its one writer are load-bearing. The entry fields and the command's name are
+cheap to change.

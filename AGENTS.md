@@ -85,7 +85,7 @@ Settled in [cyberuni/.github discussion #16](https://github.com/cyberuni/.github
 
 ### Status
 
-Early stage. The name is settled, and the registry design is recorded on the [Declaration](https://cyberuni.github.io/cyber-truss/model/declaration/) page. The CLI has `truss init`, `truss validate`, and `truss descriptors`; no skills have shipped yet. The release pipeline is live.
+Early stage. The name is settled, and the registry design is recorded on the [Declaration](https://cyberuni.github.io/cyber-truss/model/declaration/) page. The CLI has `truss init`, `truss validate`, `truss descriptors`, and `truss sync`; no skills have shipped yet. The release pipeline is live.
 
 ### Plugin layout
 
