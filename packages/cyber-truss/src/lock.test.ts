@@ -132,7 +132,7 @@ describe(syncLock.name, () => {
 		expect(result.problems).toEqual([
 			{
 				plugin: 'gone',
-				message: `package gone is not installed (no node_modules/gone found) and is not in ${LOCK_PATH}`,
+				message: `package gone is not installed (no node_modules/gone found), Claude Code records no user install of gone, and it is not in ${LOCK_PATH}`,
 			},
 		])
 	})

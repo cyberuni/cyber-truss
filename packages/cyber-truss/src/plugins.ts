@@ -1,4 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { TrussError } from './cli-error.js'
 import { isRepositoryRoot } from './repository.js'
@@ -52,7 +53,7 @@ export interface DeclaredPlugins {
 }
 
 export interface Route {
-	kind: 'npm'
+	kind: 'npm' | 'claude-code'
 	locator: string
 }
 
@@ -125,12 +126,52 @@ export function readDeclaredPlugins(file: string): DeclaredPlugins {
 	return { file, root, plugins: [...plugins].sort(), packages }
 }
 
-/** Where the plugin is installed on this machine, or why no route found it. */
+/**
+ * Where the plugin is installed on this machine, or why no route found it. Routes are
+ * tried in order: npm, whose record lives in the repository, then Claude Code's install
+ * record. Codex and Copilot CLI have no route: Codex's record gives no install path, and
+ * Copilot CLI's could not be verified (see #123). A harness's plugin cache is never scanned.
+ */
 export function resolveInstalled(declared: DeclaredPlugins, plugin: string): InstalledPlugin | string {
 	const pkg = declared.packages[plugin] ?? plugin
 	const dir = resolvePackage(declared.root, pkg)
-	if (!dir) return `package ${pkg} is not installed (no node_modules/${pkg} found)`
-	return { dir, version: readVersion(join(dir, 'package.json')), route: { kind: 'npm', locator: pkg } }
+	if (dir) return { dir, version: readVersion(join(dir, 'package.json')), route: { kind: 'npm', locator: pkg } }
+	const claude = resolveClaudeCode(plugin)
+	if (typeof claude !== 'string') return claude
+	return `package ${pkg} is not installed (no node_modules/${pkg} found), ${claude}`
+}
+
+/**
+ * Claude Code keeps `plugins/installed_plugins.json` in its config folder: `plugins` maps
+ * `<name>@<marketplace>` to install records, each with `scope`, `installPath`, and
+ * `version`. Only user-scope records are read; the project and local scope shapes are
+ * unverified.
+ */
+function resolveClaudeCode(plugin: string): InstalledPlugin | string {
+	const configDir = process.env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude')
+	const notFound = `Claude Code records no user install of ${plugin}`
+	let raw: unknown
+	try {
+		raw = JSON.parse(readFileSync(join(configDir, 'plugins', 'installed_plugins.json'), 'utf8'))
+	} catch {
+		return notFound
+	}
+	if (!isRecord(raw) || !isRecord(raw.plugins)) return notFound
+
+	const found: InstalledPlugin[] = []
+	for (const [key, records] of Object.entries(raw.plugins)) {
+		if (key.slice(0, key.lastIndexOf('@')) !== plugin || !Array.isArray(records)) continue
+		const record = records.find(
+			(r) => isRecord(r) && r.scope === 'user' && typeof r.installPath === 'string' && existsSync(r.installPath),
+		)
+		if (!record) continue
+		const version = typeof record.version === 'string' ? record.version : 'unknown'
+		found.push({ dir: record.installPath, version, route: { kind: 'claude-code', locator: key } })
+	}
+	if (found.length === 1) return found[0] as InstalledPlugin
+	if (found.length === 0) return notFound
+	const keys = found.map((f) => f.route.locator).sort()
+	return `Claude Code has user installs of ${plugin} from several marketplaces (${keys.join(', ')})`
 }
 
 /**

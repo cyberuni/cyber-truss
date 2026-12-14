@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { vi } from 'vitest'
@@ -14,6 +14,9 @@ import { createProgram } from './program.js'
  */
 export function createTestRepo(prefix: string) {
 	const root = mkdtempSync(join(tmpdir(), `truss-${prefix}-`))
+	// The harness config folders point into the fixture, so the real ~/.claude never leaks in.
+	const claudeDir = join(root, '.home', '.claude')
+	vi.stubEnv('CLAUDE_CONFIG_DIR', claudeDir)
 
 	function write(path: string, content: unknown) {
 		const file = join(root, path)
@@ -33,6 +36,35 @@ export function createTestRepo(prefix: string) {
 			write(`node_modules/${pkg}/package.json`, { name: pkg, version: '1.0.0' })
 			for (const [path, content] of Object.entries(files)) write(`node_modules/${pkg}/${path}`, content)
 		},
+		/**
+		 * A stub plugin installed by Claude Code: its files in the plugin cache, and a record in
+		 * `plugins/installed_plugins.json` (version 2) under `key`, `<name>@<marketplace>`.
+		 */
+		installClaudePlugin(
+			key: string,
+			files: Record<string, unknown>,
+			record: { scope?: string; version?: string; installPath?: string } = {},
+		) {
+			const [name, marketplace] = key.split('@') as [string, string]
+			const version = record.version ?? '2.0.0'
+			const installPath = record.installPath ?? join(claudeDir, 'plugins/cache', marketplace, name, version)
+			for (const [path, content] of Object.entries(files)) {
+				const file = join(installPath, path)
+				mkdirSync(dirname(file), { recursive: true })
+				writeFileSync(file, JSON.stringify(content))
+			}
+			const recordFile = join(claudeDir, 'plugins/installed_plugins.json')
+			const installed = existsSync(recordFile)
+				? JSON.parse(readFileSync(recordFile, 'utf8'))
+				: { version: 2, plugins: {} }
+			installed.plugins[key] = [
+				...(installed.plugins[key] ?? []),
+				{ scope: record.scope ?? 'user', installPath, version, installedAt: '2026-12-14T00:00:00.000Z' },
+			]
+			mkdirSync(dirname(recordFile), { recursive: true })
+			writeFileSync(recordFile, JSON.stringify(installed))
+			return installPath
+		},
 		/** Records the installed plugins in the lock, as `truss sync` does; fails the test on a problem. */
 		sync() {
 			const { problems } = syncLock(root)
@@ -49,6 +81,7 @@ export function createTestRepo(prefix: string) {
 			rmSync(root, { recursive: true, force: true })
 			setOutputFormat('text')
 			vi.restoreAllMocks()
+			vi.unstubAllEnvs()
 		},
 	}
 }

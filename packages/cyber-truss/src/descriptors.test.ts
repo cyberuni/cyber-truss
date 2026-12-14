@@ -101,7 +101,7 @@ describe(listDescriptors.name, () => {
 		expect(result.problems).toEqual([
 			{
 				plugin: 'gone',
-				message: `package not-installed is not installed (no node_modules/not-installed found) and is not in ${LOCK_PATH}`,
+				message: `package not-installed is not installed (no node_modules/not-installed found), Claude Code records no user install of gone, and it is not in ${LOCK_PATH}`,
 			},
 		])
 	})

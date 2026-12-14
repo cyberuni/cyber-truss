@@ -115,7 +115,7 @@ function isLockEntry(value: unknown): value is LockEntry {
 
 /** The message for a declared plugin that no installed route found and the lock does not hold. */
 export function unresolvedMessage(notInstalled: string): string {
-	return `${notInstalled} and is not in ${LOCK_PATH}`
+	return `${notInstalled}, and it is not in ${LOCK_PATH}`
 }
 
 /**
