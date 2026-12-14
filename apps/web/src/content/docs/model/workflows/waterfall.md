@@ -57,7 +57,7 @@ section.
 
 Nothing else in the table is new machinery. The chain is four sets and three connections;
 the gates are what
-[the SDD page](/cyber-truss/model/relationship-to-sdd/#what-running-the-exercise-revealed)
+[the SDD page](/cyber-truss/model/relationship-to-sdd/#sdd-is-the-two-set-instance)
 already identified as *conformance evaluated at a connection crossing*.
 
 ## What the set names stand for
