@@ -106,3 +106,37 @@ describe('the Claude Code route', () => {
 		})
 	})
 })
+
+describe('truss sync and truss descriptors across routes', () => {
+	it('locks a Claude Code install, then lists it from the lock once it is gone', async () => {
+		repo.declare({ workflows: ['sdd:implement-workflow'] })
+		const installPath = repo.installClaudePlugin('sdd@cyber-uni', sddFiles)
+
+		const synced = repo.run(['--json', 'sync'])
+		await synced.result
+		expect(JSON.parse(synced.log.mock.calls[0]?.[0]).items).toEqual([{ plugin: 'sdd', change: 'added' }])
+
+		rmSync(installPath, { recursive: true })
+		const listed = repo.run(['--json', 'descriptors'])
+		await listed.result
+		expect(JSON.parse(listed.log.mock.calls.at(-1)?.[0])).toMatchObject({
+			count: 2,
+			problems: [],
+			items: [{ id: 'sdd:implement-workflow' }, { id: 'sdd:spec-controller' }],
+		})
+	})
+
+	it('fails truss descriptors with exit 1 on drift', async () => {
+		repo.declare({ workflows: ['sdd:implement-workflow'] })
+		const installPath = repo.installClaudePlugin('sdd@cyber-uni', sddFiles)
+		repo.sync()
+		repo.write(join(installPath, 'truss/controllers/spec-controller.json').slice(repo.root.length + 1), {
+			...specController,
+			holds: 'other',
+		})
+
+		const { result } = repo.run(['descriptors'])
+
+		await expect(result).rejects.toMatchObject({ exitCode: 1, message: '1 descriptor problem found' })
+	})
+})
