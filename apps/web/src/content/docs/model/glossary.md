@@ -77,6 +77,23 @@ compute the version and never change it. Distinct from the
 [standing specification](#standing-specification), which versions across runs. See
 [Cycles must come to rest](/cyber-truss/model/canonical-execution/#cycles-must-come-to-rest).
 
+### Declaration
+
+The repository's statement of its lattice: the artifact-sets it intends to hold, the
+controller that holds each, the connections between them, and the workflows allowed to
+run. Written by the team, never by a plugin, and kept in `.agents/truss.json`. A set may
+be declared before it has members, because declaring it is an act of intent. Distinct from
+a [descriptor](#descriptor), which a plugin supplies. See
+[Declaration](/cyber-truss/model/declaration/).
+
+### Descriptor
+
+What a plugin ships to describe one of its workflows or controllers: the sets a workflow
+reads, owns, and outputs, or the set a controller holds. Read as data, never run. A
+descriptor makes a workflow or controller available. Only the
+[declaration](#declaration) puts it to work. See
+[Descriptors](/cyber-truss/model/declaration/#descriptors).
+
 ### Discharge
 
 Where a workflow requires strain on a crossing to be resolved. SDD's implementation gate is

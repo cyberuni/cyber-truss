@@ -236,6 +236,23 @@ declared connection rather than a report nobody acts on.
 **What breaks if it resolves badly:** a rule is hollowed out one permitted step at a time, every
 run reports each step as additive, and nothing ever looks across the sets where the loss shows.
 
+## What would read a connection's degree?
+
+[The lattice](/cyber-truss/model/lattice/#a-graph-of-interconnected-nodes) describes a
+connection as carrying a *degree*: how strongly a change on one end carries to the other.
+Nothing in the model reads it. A change dies out at
+[selection step 3](/cyber-truss/model/workflow/#how-workflows-are-selected), where a
+controller answers that its set already holds the criteria, and that answer needs no degree.
+So the [declaration](/cyber-truss/model/declaration/#connections) carries no `degree` field.
+
+A degree could earn a field if something used it. Two candidates: a scheduling priority in
+the [run ledger](/cyber-truss/model/canonical-execution/#the-run-ledger-schedules-it-does-not-decide),
+so that strongly coupled sets settle first, or a cost budget that bounds how far a run
+propagates before it asks a person. Neither is designed.
+
+**What breaks if it resolves badly:** a field nothing reads gets filled in by habit, and its
+values drift from the couplings they claim to describe with no check to catch it.
+
 ## Smaller, but unresolved
 
 - **Is the controller spectrum a total order?** It reads as one from judgement to
