@@ -4,8 +4,8 @@ description: Where a repository declares its lattice, what a plugin ships to des
 ---
 
 :::caution[Partly built]
-`truss init`, `truss validate`, `truss descriptors`, and `truss sync` implement the
-declaration, the npm and Claude Code routes, and the lock file. Codex and Copilot CLI have no
+`truss init`, `truss validate`, `truss descriptors`, `truss sync`, and `truss select`
+implement the declaration, the npm and Claude Code routes, the lock file, and selection. Codex and Copilot CLI have no
 route yet.
 :::
 

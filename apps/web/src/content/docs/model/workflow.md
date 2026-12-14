@@ -116,6 +116,9 @@ feature delivery and by design implementation, so a change to the code is picked
 A set no workflow declares is picked up by nothing, and a change there reaches no workflow at
 all.
 
+[`truss select`](/cyber-truss/cli/#truss-select) runs this lookup for a change and reports
+such a set as a gap.
+
 **Status: Thesis.**
 
 ## What a workflow reads
