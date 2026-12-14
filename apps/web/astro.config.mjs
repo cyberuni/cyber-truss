@@ -28,6 +28,7 @@ export default defineConfig({
 						{ label: 'Join', link: '/model/join/' },
 						{ label: 'Workflow', link: '/model/workflow/' },
 						{ label: 'Controller', link: '/model/controller/' },
+						{ label: 'Declaration', link: '/model/declaration/' },
 						{ label: 'Confluence', link: '/model/confluence/' },
 						{ label: 'Canonical execution', link: '/model/canonical-execution/' },
 						{ label: 'Three layers', link: '/model/layers/' },

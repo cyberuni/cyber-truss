@@ -41,7 +41,9 @@ everything downstream of it; a change to the end-to-end tests barely troubles CI
 sets the same number of hops apart can therefore end up affected quite differently, and a
 change dies out where the couplings are loose rather than at some fixed radius. That
 unevenness is the whole reason a repository is survivable: if every connection carried a
-change at full strength, every commit would be a rewrite.
+change at full strength, every commit would be a rewrite. The degree describes the
+coupling. The declaration does not record it, because nothing yet reads it (see
+[Open questions](/cyber-truss/model/open-questions/#what-would-read-a-connections-degree)).
 
 The sets are placed the way a lifecycle diagram places them, intent on the left and the
 running system on the right, because that is the arrangement a reader already knows. The

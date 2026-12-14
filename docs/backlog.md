@@ -33,21 +33,6 @@ test suite that existed at the time:
 
 Not scheduled work — questions that block the items below and are the user's call.
 
-1. **Plugin discovery mechanism.** A `truss` key in a dependency's `package.json`, an
-   `.agents/universal-plugin.json` entry for consistency with SDD/ACED/Quill, or both.
-   An argument against the `.agents` route was made on cardinality grounds — probes are
-   additive where SDD roles are exclusive — and then **withdrawn as too weak**:
-   cardinality tells you the shape of an entry, not which file holds it. Genuinely open.
-   Blocks C1.
-
-   A newer argument *for* the `.agents` route, not yet tested: under the model,
-   `.agents/universal-plugin.json` already maps domain types to production-chain roles,
-   which is structurally an **artifact-set → controller table** — the same relation truss
-   needs. A `truss` key in `package.json` would be a second registry for one relation.
-   The counter to check first: SDD's role-map is *mission-scoped* (roles resolved when a
-   change request runs) while a truss controller is *standing* (governs continuously).
-   Same relation, different lifetime. That may be one file with two keys, or it may be
-   what keeps them apart.
 2. **Packaging.** Probe packages inside this monorepo, or separate repos. Blocks C1, C7.
 3. **Are inbound connections discoverable, or only outbound ones?** Blocks C10.
    A connection is undirected (settled), but *discovery* is not symmetric. A repo
@@ -76,6 +61,22 @@ before that narrowing and over-reaches.
 Each of these was proposed, argued, and rejected. Recorded with the reason so the ground
 is not re-litigated.
 
+- **A `truss` key in a dependency's `package.json`, or an entry in
+  `.agents/universal-plugin.json`, as the way truss finds plugins and records its lattice**
+  (settled 2026-12-14, [cyber-truss#117](https://github.com/cyberuni/cyber-truss/issues/117);
+  was open decision 1). A key in a dependency is discovery by marker, which an explicit list
+  resolved against installed plugins replaced
+  ([cyber-truss#116](https://github.com/cyberuni/cyber-truss/issues/116)). The case for
+  `.agents/universal-plugin.json` rested on its already mapping sets to roles, so that a truss
+  file would be a second registry. That premise was stale: only the legacy SDD and Quill
+  plugins write `sdd-plugins[]` entries there, from their own init skills. Current cyber-sdd
+  keeps its role map in its own `sdd.controllers` and `sdd.workflows` settings, and the file
+  belongs to the universal-plugin CLI. The lifetime counter (mission-scoped against standing)
+  did not separate the two records either, since both persist. Authorship does: a
+  supplier-written entry is what truss's lock file holds, and the declaration is written by
+  the team. The declaration is `.agents/truss.json`, descriptors sit in a fixed `truss/`
+  folder in each plugin, and the lock is `.agents/truss.lock.json`. See
+  [Declaration](https://cyberuni.github.io/cyber-truss/model/declaration/).
 - **A cheap static layer beneath the browser check.** Stylelint's `length-zero-no-unit`
   would have autofixed `0rem` → `0`, leaving the defect intact and destroying the only
   forensic tell. Biome flags neither `0rem` nor `0px` under this repo's config
@@ -305,9 +306,10 @@ Design conversation only; no code. `truss` currently ships no domain commands.
 **C1. ADR: plugin architecture.** A plugin is a package that carries its own
 dependencies, so installing it *is* acquiring the capability — which deletes capability
 negotiation entirely (no capability vocabulary, no `requires[]`, no `blocked` status).
-Discovery by a `truss` key in a dependency's `package.json`; the Agent Plugins manifest
-is closed, so probes cannot be a plugin component type. Open: whether an
-`.agents/universal-plugin.json` entry is wanted for consistency with SDD/ACED/Quill.
+Discovery is an explicit list resolved against installed plugins, npm first, recorded in
+a lock file (settled; see *Settled — do not re-derive* and
+[Declaration](https://cyberuni.github.io/cyber-truss/model/declaration/#discovery-and-resolution)).
+The Agent Plugins manifest is closed, so probes cannot be a plugin component type.
 
 **C2. Adopt axi/TOON — amends the `--json` convention.** `AGENTS.md` (*Agent-friendly
 output*) commits to structured `--json`, handled in `src/output.ts`. The commitment
@@ -329,7 +331,9 @@ forever (see A2).
 **C5. `truss check`.** The repository-facing counterpart: read-only raw data on where the
 repo is strained. `--fix` converges.
 
-**C6. Config.** Location, schema, git-tracked, schema-versioned.
+**C6. Config.** Answered by [cyber-truss#117](https://github.com/cyberuni/cyber-truss/issues/117):
+`.agents/truss.json`, git-tracked, with `$schema` and `schemaVersion`. See
+[Declaration](https://cyberuni.github.io/cyber-truss/model/declaration/).
 
 **C7. Core↔plugin contract versioning.** The thing plugin ecosystems die on. Decide
 before there is more than one plugin, not after.
