@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { TrussError } from './cli-error.js'
+import { isRepositoryRoot } from './repository.js'
 
 /**
  * Lists the Workflow and Controller descriptors the declaration's plugins supply.
@@ -12,7 +13,7 @@ import { TrussError } from './cli-error.js'
  * install records and the lock file are a later route.
  */
 
-export const DECLARATION_PATH = '.agents/truss.json'
+export const DECLARATION_PATH = '.agents/truss/declaration.json'
 
 interface WorkflowDescriptor {
 	id: string
@@ -72,7 +73,7 @@ export function listDescriptors(cwd: string): DescriptorListing {
 
 	for (const plugin of declaration.plugins) {
 		const pkg = declaration.packages[plugin] ?? plugin
-		const pluginRoot = resolvePackage(dirname(dirname(declarationFile)), pkg)
+		const pluginRoot = resolvePackage(declarationRoot(declarationFile), pkg)
 		if (!pluginRoot) {
 			problems.push({ plugin, message: `package ${pkg} is not installed (no node_modules/${pkg} found)` })
 			continue
@@ -89,12 +90,22 @@ export function listDescriptors(cwd: string): DescriptorListing {
 	}
 }
 
-/** The nearest `.agents/truss.json` at or above `cwd`, so the command works from a subfolder. */
-function findDeclaration(cwd: string): string | undefined {
+/** The folder that holds `.agents/`, which is where Node resolution starts. */
+function declarationRoot(declarationFile: string): string {
+	let dir = declarationFile
+	for (let i = DECLARATION_PATH.split('/').length; i > 0; i--) dir = dirname(dir)
+	return dir
+}
+
+/**
+ * The nearest declaration at or above `cwd`, so a command works from a subfolder. The
+ * walk stops at the repository root: a declaration above it belongs to no repository here.
+ */
+export function findDeclaration(cwd: string): string | undefined {
 	for (let dir = cwd; ; dir = dirname(dir)) {
 		const file = join(dir, DECLARATION_PATH)
 		if (existsSync(file)) return file
-		if (dirname(dir) === dir) return undefined
+		if (isRepositoryRoot(dir) || dirname(dir) === dir) return undefined
 	}
 }
 

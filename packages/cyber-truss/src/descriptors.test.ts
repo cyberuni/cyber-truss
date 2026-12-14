@@ -1,51 +1,26 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { TrussError } from './cli-error.js'
 import { listDescriptors } from './descriptors.js'
-import { setOutputFormat } from './output.js'
-import { createProgram } from './program.js'
+import { createTestRepo, implementWorkflow, specController } from './test-repo.js'
 
+let repo: ReturnType<typeof createTestRepo>
 let root: string
 
 beforeEach(() => {
-	root = mkdtempSync(join(tmpdir(), 'truss-descriptors-'))
+	repo = createTestRepo('descriptors')
+	root = repo.root
 })
 
-afterEach(() => {
-	rmSync(root, { recursive: true, force: true })
-	setOutputFormat('text')
-	vi.restoreAllMocks()
-})
+afterEach(() => repo.cleanup())
 
-function write(path: string, content: unknown) {
-	const file = join(root, path)
-	mkdirSync(dirname(file), { recursive: true })
-	writeFileSync(file, typeof content === 'string' ? content : JSON.stringify(content))
-}
-
-function declare(declaration: Record<string, unknown>) {
-	write('.agents/truss.json', { schemaVersion: 1, ...declaration })
-}
-
-/** A stub plugin installed the way npm installs it: at node_modules/<package>. */
-function installPlugin(pkg: string, files: Record<string, unknown>) {
-	write(`node_modules/${pkg}/package.json`, { name: pkg, version: '1.0.0' })
-	for (const [path, content] of Object.entries(files)) write(`node_modules/${pkg}/${path}`, content)
-}
-
-const implementWorkflow = {
-	schemaVersion: 1,
-	reads: ['spec'],
-	owns: ['code'],
-	outputs: [],
-	skill: 'implement-workflow',
-}
-const specController = { schemaVersion: 1, holds: 'spec', skill: 'spec-controller' }
+const write = (path: string, content: unknown) => repo.write(path, content)
+const declare = (declaration: Record<string, unknown>) => repo.declare(declaration)
+const installPlugin = (pkg: string, files: Record<string, unknown>) => repo.installPlugin(pkg, files)
 
 describe(listDescriptors.name, () => {
-	it('reports no declaration when .agents/truss.json is absent', () => {
+	it('reports no declaration when .agents/truss/declaration.json is absent', () => {
 		expect(listDescriptors(root)).toEqual({ declaration: undefined, descriptors: [], problems: [] })
 	})
 
@@ -103,8 +78,11 @@ describe(listDescriptors.name, () => {
 	it('resolves a package installed in a parent folder, as Node resolution does', () => {
 		installPlugin('sdd', { 'truss/workflows/implement-workflow.json': implementWorkflow })
 		const nested = join(root, 'packages', 'app')
-		mkdirSync(join(nested, '.agents'), { recursive: true })
-		writeFileSync(join(nested, '.agents/truss.json'), JSON.stringify({ workflows: ['sdd:implement-workflow'] }))
+		mkdirSync(join(nested, '.agents/truss'), { recursive: true })
+		writeFileSync(
+			join(nested, '.agents/truss/declaration.json'),
+			JSON.stringify({ workflows: ['sdd:implement-workflow'] }),
+		)
 
 		expect(listDescriptors(nested).descriptors.map((d) => d.id)).toEqual(['sdd:implement-workflow'])
 	})
@@ -157,20 +135,15 @@ describe(listDescriptors.name, () => {
 	})
 
 	it('fails on a declaration that is not valid JSON, naming the file', () => {
-		write('.agents/truss.json', '{ nope')
+		write('.agents/truss/declaration.json', '{ nope')
 
 		expect(() => listDescriptors(root)).toThrow(TrussError)
-		expect(() => listDescriptors(root)).toThrow(/\.agents\/truss\.json/)
+		expect(() => listDescriptors(root)).toThrow(/\.agents\/truss\/declaration\.json/)
 	})
 })
 
 describe('truss descriptors', () => {
-	function run(...args: string[]) {
-		vi.spyOn(process, 'cwd').mockReturnValue(root)
-		const log = vi.spyOn(console, 'log').mockImplementation(() => {})
-		const result = createProgram('1.2.3').parseAsync(['node', 'truss', ...args])
-		return { result, log }
-	}
+	const run = (...args: string[]) => repo.run(args)
 
 	it('prints the descriptors as JSON under --json', async () => {
 		declare({ workflows: ['sdd:implement-workflow'] })
@@ -228,7 +201,7 @@ describe('truss descriptors', () => {
 			count: 0,
 			entity: 'descriptors',
 			items: [],
-			hint: 'no declaration at .agents/truss.json: declare the workflows and controllers the repository runs there',
+			hint: 'no declaration at .agents/truss/declaration.json: declare the workflows and controllers the repository runs there',
 		})
 	})
 
@@ -236,7 +209,7 @@ describe('truss descriptors', () => {
 		const { result, log } = run('descriptors')
 		await result
 
-		expect(log.mock.calls[0]?.[0]).toMatch(/^0 descriptors found\n.*\.agents\/truss\.json/)
+		expect(log.mock.calls[0]?.[0]).toMatch(/^0 descriptors found\n.*\.agents\/truss\/declaration\.json/)
 	})
 
 	it('lists what it can, then fails with the problems counted', async () => {

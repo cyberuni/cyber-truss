@@ -1,0 +1,135 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://cyberuni.github.io/cyber-truss/schemas/declaration.v1.json",
+	"title": "cyber-truss declaration",
+	"description": "A repository's lattice: the artifact-sets it intends to hold, the controller that holds each, the connections between them, and the workflows allowed to run. Kept in .agents/truss/declaration.json. See https://cyberuni.github.io/cyber-truss/model/declaration/. This schema checks shape only; `truss validate` also checks every id against the descriptors the installed plugins supply.",
+	"type": "object",
+	"required": ["schemaVersion"],
+	"additionalProperties": false,
+	"properties": {
+		"$schema": { "type": "string", "description": "The URL of this schema." },
+		"schemaVersion": { "const": 1 },
+		"description": { "$ref": "#/$defs/description" },
+		"plugins": {
+			"description": "Maps a plugin's manifest name to its npm package, where the two differ. With no entry, the package is taken to have the plugin's name.",
+			"type": "object",
+			"propertyNames": { "not": { "const": "local" } },
+			"additionalProperties": { "$ref": "#/$defs/plugin" }
+		},
+		"artifactSets": {
+			"description": "The sets the repository intends to hold, keyed by set name. A set whose members match nothing is valid: declaring it is an act of intent.",
+			"type": "object",
+			"additionalProperties": { "$ref": "#/$defs/artifactSet" }
+		},
+		"controllers": {
+			"description": "Controllers no plugin supplies, such as tsc, keyed by name. A set names one as local:<name>.",
+			"type": "object",
+			"additionalProperties": { "$ref": "#/$defs/localController" }
+		},
+		"workflows": {
+			"description": "The workflows allowed to run, by id. An installed workflow that is not listed does not run.",
+			"type": "array",
+			"items": {
+				"oneOf": [{ "$ref": "#/$defs/id" }, { "$ref": "#/$defs/workflowEntry" }]
+			}
+		},
+		"connections": {
+			"description": "What must hold between two sets. Undirected.",
+			"type": "array",
+			"items": { "$ref": "#/$defs/connection" }
+		}
+	},
+	"$defs": {
+		"description": { "type": "string", "description": "A note for readers; JSON has no comments." },
+		"id": {
+			"description": "<plugin>:<name>, where <plugin> is the plugin's manifest name.",
+			"type": "string",
+			"pattern": "^[^:\\s]+:[^:\\s]+$"
+		},
+		"plugin": {
+			"type": "object",
+			"required": ["npm"],
+			"additionalProperties": false,
+			"properties": {
+				"npm": { "type": "string", "minLength": 1, "description": "The npm package that ships the plugin." },
+				"description": { "$ref": "#/$defs/description" }
+			}
+		},
+		"artifactSet": {
+			"type": "object",
+			"required": ["axis", "members", "controller"],
+			"additionalProperties": false,
+			"properties": {
+				"axis": { "enum": ["unit-of-change", "governance-target"] },
+				"members": {
+					"description": "Globs. Matching nothing is valid.",
+					"type": "array",
+					"items": { "type": "string" }
+				},
+				"controller": {
+					"description": "The id of the controller that holds the set: <plugin>:<name>, or local:<name> for an entry in controllers.",
+					"$ref": "#/$defs/id"
+				},
+				"pin": {
+					"description": "A pinned set whose members no longer match is a strain its controller reports.",
+					"oneOf": [
+						{
+							"type": "object",
+							"required": ["hash"],
+							"additionalProperties": false,
+							"properties": { "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" } }
+						},
+						{
+							"type": "object",
+							"required": ["version"],
+							"additionalProperties": false,
+							"properties": { "version": { "type": "string", "minLength": 1 } }
+						}
+					]
+				},
+				"description": { "$ref": "#/$defs/description" }
+			}
+		},
+		"localController": {
+			"description": "How to run a controller no plugin supplies. It has no holds: the set that names it records the pairing.",
+			"type": "object",
+			"anyOf": [{ "required": ["skill"] }, { "required": ["command"] }],
+			"additionalProperties": false,
+			"properties": {
+				"skill": { "type": "string" },
+				"command": { "type": "string" },
+				"description": { "$ref": "#/$defs/description" }
+			}
+		},
+		"workflowEntry": {
+			"type": "object",
+			"required": ["id"],
+			"additionalProperties": false,
+			"properties": {
+				"id": { "$ref": "#/$defs/id" },
+				"bind": {
+					"description": "Maps a set name in the workflow's descriptor to this repository's name for it.",
+					"type": "object",
+					"additionalProperties": { "type": "string" }
+				},
+				"description": { "$ref": "#/$defs/description" }
+			}
+		},
+		"connection": {
+			"type": "object",
+			"required": ["between", "holds"],
+			"additionalProperties": false,
+			"properties": {
+				"between": {
+					"description": "The two sets, in no particular order.",
+					"type": "array",
+					"items": { "type": "string" },
+					"minItems": 2,
+					"maxItems": 2
+				},
+				"holds": { "type": "string", "minLength": 1, "description": "What must hold between the two sets." },
+				"description": { "$ref": "#/$defs/description" }
+			}
+		}
+	}
+}
