@@ -1,6 +1,7 @@
 import { Command, type CommanderError } from 'commander'
 import { EXIT_USAGE, TrussError } from './cli-error.js'
 import { registerDescriptors } from './commands/descriptors.js'
+import { registerInit } from './commands/init.js'
 import { registerValidate } from './commands/validate.js'
 import { setOutputFormat } from './output.js'
 import { readPackageVersion } from './version.js'
@@ -38,6 +39,7 @@ export function createProgram(version: string = readPackageVersion()): Command {
 	})
 	program.configureOutput({ writeErr: () => {} })
 
+	registerInit(program)
 	registerDescriptors(program)
 	registerValidate(program)
 

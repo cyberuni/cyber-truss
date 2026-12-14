@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { TrussError } from './cli-error.js'
+import { isRepositoryRoot } from './repository.js'
 
 /**
  * Lists the Workflow and Controller descriptors the declaration's plugins supply.
@@ -96,12 +97,15 @@ function declarationRoot(declarationFile: string): string {
 	return dir
 }
 
-/** The nearest `.agents/truss/declaration.json` at or above `cwd`, so the command works from a subfolder. */
+/**
+ * The nearest declaration at or above `cwd`, so a command works from a subfolder. The
+ * walk stops at the repository root: a declaration above it belongs to no repository here.
+ */
 export function findDeclaration(cwd: string): string | undefined {
 	for (let dir = cwd; ; dir = dirname(dir)) {
 		const file = join(dir, DECLARATION_PATH)
 		if (existsSync(file)) return file
-		if (dirname(dir) === dir) return undefined
+		if (isRepositoryRoot(dir) || dirname(dir) === dir) return undefined
 	}
 }
 
