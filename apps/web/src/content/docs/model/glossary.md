@@ -81,7 +81,7 @@ compute the version and never change it. Distinct from the
 
 The repository's statement of its lattice: the artifact-sets it intends to hold, the
 controller that holds each, the connections between them, and the workflows allowed to
-run. Written by the team, never by a plugin, and kept in `.agents/truss.json`. A set may
+run. Written by the team, never by a plugin, and kept in `.agents/truss/declaration.json`. A set may
 be declared before it has members, because declaring it is an act of intent. Distinct from
 a [descriptor](#descriptor), which a plugin supplies. See
 [Declaration](/cyber-truss/model/declaration/).

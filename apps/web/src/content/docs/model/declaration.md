@@ -13,7 +13,7 @@ The lattice of a repository is recorded in two places, and each has one writer.
 
 | Record | Written by | Says |
 | --- | --- | --- |
-| The **declaration**, `.agents/truss.json` | The team | Which sets the repository intends to hold, the controller that holds each, the connections between them, and which workflows may run |
+| The **declaration**, `.agents/truss/declaration.json` | The team | Which sets the repository intends to hold, the controller that holds each, the connections between them, and which workflows may run |
 | A **descriptor**, in the plugin | The plugin's author | What one workflow reads, owns, and outputs, or which set one controller holds |
 
 A descriptor makes a workflow or a controller available. Only the declaration puts it to
@@ -27,8 +27,11 @@ new source.
 
 ## The declaration file
 
-The declaration is its own committed file, `.agents/truss.json`. It is JSON, with a
+The declaration is its own committed file, `.agents/truss/declaration.json`. It is JSON, with a
 `$schema` URL that editors use to validate and complete it, and a `schemaVersion` integer.
+
+The `.agents/truss/` folder holds every file of the repository's own that `truss` reads or
+writes: the declaration, and the [lock file](#the-lock-file) beside it.
 
 It has its own file because of who writes it. The team writes the declaration by hand, and
 no plugin ever writes into it. Two other homes were rejected:
@@ -47,7 +50,7 @@ JSON has no comments. Each entry may carry a `description` field instead.
 
 `truss` neither reads nor writes cyber-sdd's own settings. cyber-sdd keeps its role map in
 its `sdd.controllers` and `sdd.workflows` settings, so a repository that declares
-`sdd:spec-controller` in `.agents/truss.json` records the same fact twice. For `truss`, the
+`sdd:spec-controller` in the declaration records the same fact twice. For `truss`, the
 declaration is the only record. Whether cyber-sdd reads the declaration is cyber-sdd's
 decision.
 
@@ -351,7 +354,7 @@ load-bearing.
 
 ## The lock file
 
-`truss` writes `.agents/truss.lock.json`, beside the declaration. It is committed, and
+`truss` writes `.agents/truss/lock.json`, beside the declaration. It is committed, and
 `truss` owns it. It is never inside the hand-edited declaration, never inside
 `.agents/universal-plugin.json`, and never in a user or cache folder. The declaration and the
 lock read as a pair, the way `package.json` and its lockfile do.

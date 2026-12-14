@@ -74,8 +74,8 @@ is not re-litigated.
   belongs to the universal-plugin CLI. The lifetime counter (mission-scoped against standing)
   did not separate the two records either, since both persist. Authorship does: a
   supplier-written entry is what truss's lock file holds, and the declaration is written by
-  the team. The declaration is `.agents/truss.json`, descriptors sit in a fixed `truss/`
-  folder in each plugin, and the lock is `.agents/truss.lock.json`. See
+  the team. The declaration is `.agents/truss/declaration.json`, descriptors sit in a fixed `truss/`
+  folder in each plugin, and the lock is `.agents/truss/lock.json`. See
   [Declaration](https://cyberuni.github.io/cyber-truss/model/declaration/).
 - **A cheap static layer beneath the browser check.** Stylelint's `length-zero-no-unit`
   would have autofixed `0rem` → `0`, leaving the defect intact and destroying the only
@@ -332,7 +332,7 @@ forever (see A2).
 repo is strained. `--fix` converges.
 
 **C6. Config.** Answered by [cyber-truss#117](https://github.com/cyberuni/cyber-truss/issues/117):
-`.agents/truss.json`, git-tracked, with `$schema` and `schemaVersion`. See
+`.agents/truss/declaration.json`, git-tracked, with `$schema` and `schemaVersion`. See
 [Declaration](https://cyberuni.github.io/cyber-truss/model/declaration/).
 
 **C7. Core↔plugin contract versioning.** The thing plugin ecosystems die on. Decide
