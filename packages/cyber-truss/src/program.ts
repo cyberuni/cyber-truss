@@ -1,5 +1,6 @@
 import { Command, type CommanderError } from 'commander'
 import { EXIT_USAGE, TrussError } from './cli-error.js'
+import { registerDescriptors } from './commands/descriptors.js'
 import { setOutputFormat } from './output.js'
 import { readPackageVersion } from './version.js'
 
@@ -35,6 +36,8 @@ export function createProgram(version: string = readPackageVersion()): Command {
 		throw new TrussError(error.message, { exitCode: EXIT_USAGE, cause: error })
 	})
 	program.configureOutput({ writeErr: () => {} })
+
+	registerDescriptors(program)
 
 	return program
 }
