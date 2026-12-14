@@ -97,7 +97,7 @@ function declarationRoot(declarationFile: string): string {
 }
 
 /** The nearest `.agents/truss/declaration.json` at or above `cwd`, so the command works from a subfolder. */
-function findDeclaration(cwd: string): string | undefined {
+export function findDeclaration(cwd: string): string | undefined {
 	for (let dir = cwd; ; dir = dirname(dir)) {
 		const file = join(dir, DECLARATION_PATH)
 		if (existsSync(file)) return file
