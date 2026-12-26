@@ -1,0 +1,353 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-uyvirqgf><head><meta name="robots" content="noindex"><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Relationship to co-design theory | cyber-truss</title><link rel="canonical" href="https://cyberuni.github.io/cyber-truss/pr-preview/pr-139/model/relationship-to-co-design/"/><link rel="sitemap" href="/cyber-truss/pr-preview/pr-139/sitemap-index.xml"/><link rel="shortcut icon" href="/cyber-truss/pr-preview/pr-139/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.2"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Relationship to co-design theory"/><meta property="og:type" content="article"/><meta property="og:url" content="https://cyberuni.github.io/cyber-truss/pr-preview/pr-139/model/relationship-to-co-design/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Where the model rests on Monotone Co-Design Theory and constraint propagation, and where it goes further"/><meta property="og:site_name" content="cyber-truss"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Where the model rests on Monotone Co-Design Theory and constraint propagation, and where it goes further"/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/cyber-truss/pr-preview/pr-139/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/cyber-truss/pr-preview/pr-139/_astro/common.B4h8POVc.css"><style>@layer starlight.components.icon{svg[data-astro-cid-iqmuvzho]{color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em;overflow:visible}}
+</style><script type="module" src="/cyber-truss/pr-preview/pr-139/_astro/page.BBhK4Yit.js"></script></head><body data-astro-cid-uyvirqgf><a class="sl-skip-link" href="#_top" data-astro-cid-hur4pwlc>Skip to content</a><div class="page sl-flex" data-astro-cid-m77r4gsr><header class="header" data-astro-cid-m77r4gsr><div class="header" data-astro-cid-x6op6rp2><div class="title-wrapper sl-flex" data-astro-cid-x6op6rp2><a href="/cyber-truss/pr-preview/pr-139/" class="site-title sl-flex" data-astro-cid-qzxmzner><span translate="no" data-astro-cid-qzxmzner>cyber-truss</span></a></div><div class="sl-flex print:hidden" data-astro-cid-x6op6rp2><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-scq4adyr="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-scq4adyr><svg data-astro-cid-scq4adyr="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-scq4adyr>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-scq4adyr><kbd data-astro-cid-scq4adyr>Ctrl</kbd><kbd data-astro-cid-scq4adyr>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-scq4adyr><div class="dialog-frame sl-flex" data-astro-cid-scq4adyr><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-scq4adyr>Cancel</button><div class="search-container" data-astro-cid-scq4adyr><div id="starlight__search" data-astro-cid-scq4adyr></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/cyber-truss/pr-preview/pr-139/_astro/Search.astro_astro_type_script_index_0_lang.MoRbHvNA.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-x6op6rp2><div class="sl-flex social-icons" data-astro-cid-x6op6rp2><a href="https://github.com/cyberuni/cyber-truss" rel="me" class="sl-flex" data-astro-cid-2iocpsms><span class="sr-only" data-astro-cid-2iocpsms>GitHub</span><svg data-astro-cid-2iocpsms="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-7alxyjxe="true"><label style="--sl-select-width: 6.25em" data-astro-cid-qjbtp5ty><span class="sr-only" data-astro-cid-qjbtp5ty>Select theme</span><span class="icon label-icon" data-astro-cid-qjbtp5ty><svg class="sl-theme-icon-dark" data-astro-cid-7alxyjxe="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-7alxyjxe="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-7alxyjxe="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-qjbtp5ty><option value="dark" data-astro-cid-qjbtp5ty>Dark</option><option value="light" data-astro-cid-qjbtp5ty>Light</option><option value="auto" selected data-astro-cid-qjbtp5ty>Auto</option></select><svg class="icon caret" data-astro-cid-qjbtp5ty="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e));function r(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){document.querySelectorAll(`starlight-theme-select select`).forEach(t=>{t.value=e}),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{constructor(){super(),a(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&a(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,o);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-m77r4gsr><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-eflopthf><svg class="open-menu" data-astro-cid-eflopthf="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-eflopthf="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-eflopthf>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-m77r4gsr="true"><div class="sidebar-content sl-flex" data-astro-cid-m77r4gsr><sl-sidebar-state-persist data-hash="197kfsd" data-astro-cid-32p3bq3t="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-o5vjqoq4><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/what-is-cyber-truss/" class="large" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>What is cyber-truss</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/getting-started/" class="large" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Getting Started</span></a></li><li data-astro-cid-o5vjqoq4><details open data-astro-cid-o5vjqoq4><summary data-astro-cid-o5vjqoq4><span class="group-label" data-astro-cid-o5vjqoq4><span class="large" data-astro-cid-o5vjqoq4>The lattice model</span></span><svg class="caret" data-astro-cid-o5vjqoq4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-iqmuvzho><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-o5vjqoq4><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/lattice/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>The lattice</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Model overview</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/artifact-sets/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Artifact-sets</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/specification/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Specification</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/connections/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Connections</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/join/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Join</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/workflow/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Workflow</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/controller/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Controller</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/declaration/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Declaration</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/confluence/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Confluence</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/canonical-execution/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Canonical execution</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/layers/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Three layers</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/relationship-to-sdd/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Relationship to SDD</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/relationship-to-co-design/" aria-current="page" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Relationship to co-design theory</span></a></li><li data-astro-cid-o5vjqoq4><details open data-astro-cid-o5vjqoq4><summary data-astro-cid-o5vjqoq4><span class="group-label" data-astro-cid-o5vjqoq4><span class="large" data-astro-cid-o5vjqoq4>Formal workflows</span></span><svg class="caret" data-astro-cid-o5vjqoq4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-iqmuvzho><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-o5vjqoq4><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/workflows/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>The catalog</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/workflows/waterfall/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Waterfall in the model</span></a></li></ul></details></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/open-questions/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Open questions</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/glossary/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Glossary</span></a></li></ul></details></li><li data-astro-cid-o5vjqoq4><details open data-astro-cid-o5vjqoq4><summary data-astro-cid-o5vjqoq4><span class="group-label" data-astro-cid-o5vjqoq4><span class="large" data-astro-cid-o5vjqoq4>Examples</span></span><svg class="caret" data-astro-cid-o5vjqoq4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-iqmuvzho><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-o5vjqoq4><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/examples/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Overview</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/examples/software-bug-fix/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Bug fixed directly in code</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/examples/component-library-bug-fix/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Bug fixed in a component library</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/examples/fiction-plot-twist/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Twist written mid-draft</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/examples/stock-trade-without-thesis/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Trade placed before its thesis</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/examples/marketing-campaign-headline/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Ad rewritten mid-campaign</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/examples/insulin-double-check/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Insulin double check narrowed</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/examples/aviation-blade-limit/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Blade limit found on the night shift</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/examples/design-token-border/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Two workflows read one border</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/examples/golden-eval-corpus/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Golden eval corpus declared as a set</span></a></li></ul></details></li><li data-astro-cid-o5vjqoq4><details open data-astro-cid-o5vjqoq4><summary data-astro-cid-o5vjqoq4><span class="group-label" data-astro-cid-o5vjqoq4><span class="large" data-astro-cid-o5vjqoq4>CLI</span></span><svg class="caret" data-astro-cid-o5vjqoq4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-iqmuvzho><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-o5vjqoq4><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/cli/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>CLI</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-u5q64cse><div class="social-icons" data-astro-cid-u5q64cse><a href="https://github.com/cyberuni/cyber-truss" rel="me" class="sl-flex" data-astro-cid-2iocpsms><span class="sr-only" data-astro-cid-2iocpsms>GitHub</span><svg data-astro-cid-2iocpsms="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-7alxyjxe="true"><label style="--sl-select-width: 6.25em" data-astro-cid-qjbtp5ty><span class="sr-only" data-astro-cid-qjbtp5ty>Select theme</span><span class="icon label-icon" data-astro-cid-qjbtp5ty><svg class="sl-theme-icon-dark" data-astro-cid-7alxyjxe="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-7alxyjxe="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-7alxyjxe="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-qjbtp5ty><option value="dark" data-astro-cid-qjbtp5ty>Dark</option><option value="light" data-astro-cid-qjbtp5ty>Light</option><option value="auto" selected data-astro-cid-qjbtp5ty>Auto</option></select><svg class="icon caret" data-astro-cid-qjbtp5ty="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-m77r4gsr><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-uvj7xeht><aside class="right-sidebar-container print:hidden" data-astro-cid-uvj7xeht><div class="right-sidebar" data-astro-cid-uvj7xeht><div class="lg:sl-hidden" data-astro-cid-au4jmlnm><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-jujcuabj="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-jujcuabj><details id="starlight__mobile-toc" data-astro-cid-jujcuabj><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-jujcuabj><span class="toggle sl-flex" data-astro-cid-jujcuabj>On this page<svg class="caret" data-astro-cid-jujcuabj="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-iqmuvzho><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-jujcuabj></span></summary><div class="dropdown" data-astro-cid-jujcuabj><ul class="isMobile" style="--depth: 0;" data-astro-cid-k2fheqzr><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#_top" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#what-mcdt-is" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>What MCDT is</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#how-the-concepts-map" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>How the concepts map</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#the-order-independence-result" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>The order-independence result</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-k2fheqzr><li style="--depth: 1;" data-astro-cid-k2fheqzr><a href="#the-steps-that-break-the-conditions" style="--depth: 1;" data-astro-cid-k2fheqzr><span style="--depth: 1;" data-astro-cid-k2fheqzr>The steps that break the conditions</span></a></li><li style="--depth: 1;" data-astro-cid-k2fheqzr><a href="#propagation-cannot-prove-a-conflict-absent" style="--depth: 1;" data-astro-cid-k2fheqzr><span style="--depth: 1;" data-astro-cid-k2fheqzr>Propagation cannot prove a conflict absent</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#human-on-the-loop-in-the-loop-at-the-non-monotone-steps" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>Human on the loop, in the loop at the non-monotone steps</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#what-mcdt-does-not-cover" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>What MCDT does not cover</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#why-its-tooling-is-not-adopted" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>Why its tooling is not adopted</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/cyber-truss/pr-preview/pr-139/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-au4jmlnm><div class="sl-container" data-astro-cid-au4jmlnm><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-k2fheqzr><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#_top" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#what-mcdt-is" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>What MCDT is</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#how-the-concepts-map" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>How the concepts map</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#the-order-independence-result" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>The order-independence result</span></a><ul style="--depth: 1;" data-astro-cid-k2fheqzr><li style="--depth: 1;" data-astro-cid-k2fheqzr><a href="#the-steps-that-break-the-conditions" style="--depth: 1;" data-astro-cid-k2fheqzr><span style="--depth: 1;" data-astro-cid-k2fheqzr>The steps that break the conditions</span></a></li><li style="--depth: 1;" data-astro-cid-k2fheqzr><a href="#propagation-cannot-prove-a-conflict-absent" style="--depth: 1;" data-astro-cid-k2fheqzr><span style="--depth: 1;" data-astro-cid-k2fheqzr>Propagation cannot prove a conflict absent</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#human-on-the-loop-in-the-loop-at-the-non-monotone-steps" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>Human on the loop, in the loop at the non-monotone steps</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#what-mcdt-does-not-cover" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>What MCDT does not cover</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#why-its-tooling-is-not-adopted" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>Why its tooling is not adopted</span></a></li></ul></nav></starlight-toc><script type="module" src="/cyber-truss/pr-preview/pr-139/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-uvj7xeht><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-uyvirqgf><div class="content-panel" data-astro-cid-7ww3otsn><div class="sl-container" data-astro-cid-7ww3otsn><h1 id="_top" data-astro-cid-uvbxowcm>Relationship to co-design theory</h1></div></div><div class="content-panel" data-astro-cid-7ww3otsn><div class="sl-container" data-astro-cid-7ww3otsn><div class="sl-markdown-content"><aside aria-label="Design, not implementation" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg>Design, not implementation</p><div class="starlight-aside__content"><p>Nothing described here is built. See <a href="/cyber-truss/pr-preview/pr-139/model/">the model overview</a>.</p></div></aside>
+<p>Monotone Co-Design Theory (MCDT) is the closest existing mathematics to the model’s criteria
+layer. Andrea Censi introduced it in
+<a href="https://arxiv.org/abs/1512.08055"><em>A Mathematical Theory of Co-Design</em></a> (2015) to design
+robots whose parts depend on each other in cycles. Constraint propagation is the second
+neighbour. Its Chaotic Iteration Theorem is the result the
+<a href="/cyber-truss/pr-preview/pr-139/model/confluence/#confluence-within-a-criteria-version">confluence claim</a>
+rests on.</p>
+<p>The model takes the theory and leaves the tooling. MCDT is the reference for how the parts
+of a design compose. Constraint propagation is the reference for how a run behaves. Neither
+reaches intent, runs over time, or approval, and those are most of what the model adds.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-mcdt-is">What MCDT is</h2><a class="sl-anchor-link" href="#what-mcdt-is"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What MCDT is”</span></a></div>
+<p>A <em>design problem</em> relates what it provides, its functionality, to what it needs, its
+resources. Both are partially ordered. For a required functionality, its solution is the
+set of minimal resources that deliver at least that much. Censi calls that set an
+antichain: no member is below another. An empty antichain means the functionality is
+infeasible (Censi 2015, Definitions 10 and 11).</p>
+<p>Design problems connect through <em>co-design constraints</em>. A constraint says the resource one
+problem needs must be provided as functionality by another. Problems compose in series, in
+parallel, and in feedback loops, and the class of monotone design problems is closed under
+all three (Censi 2015, Theorem 1). A loop is solved as a least fixed point, reached by
+ascending from the bottom of the order. Fong and Spivak present the same structure as
+profunctors in a compact closed category, in
+<a href="https://math.libretexts.org/Bookshelves/Applied_Mathematics/Seven_Sketches_in_Compositionality%3A_An_Invitation_to_Applied_Category_Theory_(Fong_and_Spivak)/04%3A_Co-design_-_Profunctors_and_Monoidal_Categories">chapter 4 of <em>Seven Sketches in Compositionality</em></a>.</p>
+<p>Its published applications are physical: robots, control systems, vehicles, and mobility
+fleets. A literature search in November 2026 found no application to software,
+requirements, or agent systems. That is an absence claim from one search, not a proof.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="how-the-concepts-map">How the concepts map</h2><a class="sl-anchor-link" href="#how-the-concepts-map"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “How the concepts map”</span></a></div>
+<p>Each row is marked by how well the MCDT concept fits the model’s.</p>
+<table>
+<thead>
+<tr>
+<th>MCDT</th>
+<th>Lattice model</th>
+<th>Fit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Design problem</td>
+<td><a href="/cyber-truss/pr-preview/pr-139/model/artifact-sets/">Artifact-set</a> with its <a href="/cyber-truss/pr-preview/pr-139/model/controller/">controller</a></td>
+<td><strong>Partly.</strong> It fits at the criteria layer only. A design problem is a known monotone map, and a controller makes judgements</td>
+</tr>
+<tr>
+<td>Co-design constraint</td>
+<td><a href="/cyber-truss/pr-preview/pr-139/model/connections/">Connection</a>: a relation that must hold</td>
+<td><strong>Well.</strong> Both are declarative relations, never handlers</td>
+</tr>
+<tr>
+<td>One poset is the resource of one problem and the functionality of the next</td>
+<td><a href="/cyber-truss/pr-preview/pr-139/model/specification/#specifies-is-a-relation-not-a-layer">Specification is a role per edge</a>, not a layer</td>
+<td><strong>Well.</strong> A set specifies on one edge and implements on another, the way a poset plays both parts</td>
+</tr>
+<tr>
+<td>The constraint is oriented; a query can run from either end</td>
+<td><a href="/cyber-truss/pr-preview/pr-139/model/connections/#connections-are-undirected">Connections are undirected</a>: the relation may be oriented, the traversal is free</td>
+<td><strong>Well.</strong> The Connections page separates the orientation of the relation from the direction of traversal, which is MCDT’s arrangement</td>
+</tr>
+<tr>
+<td>The antichain of minimal resources is unique; many implementations reach it</td>
+<td><a href="/cyber-truss/pr-preview/pr-139/model/confluence/#the-claim">Confluence over criteria, not states</a>: several states can meet one set of criteria</td>
+<td><strong>Well.</strong> MCDT reaches the same split independently: the answer is unique, the ways of meeting it are not</td>
+</tr>
+<tr>
+<td>Empty antichain: infeasible</td>
+<td><a href="/cyber-truss/pr-preview/pr-139/model/join/#conflict">Conflict</a>: a join no state can meet</td>
+<td><strong>Well,</strong> with one difference. MCDT reports infeasibility and stops. The model needs a recorded decision to go on</td>
+</tr>
+<tr>
+<td>Feedback as a least fixed point</td>
+<td><a href="/cyber-truss/pr-preview/pr-139/model/canonical-execution/#cycles-must-come-to-rest">Cycles must come to rest</a></td>
+<td><strong>Partly.</strong> The fixed point covers criteria within a version. Writes that flip a state need rule 3, which MCDT has no counterpart for</td>
+</tr>
+<tr>
+<td>Closure under interconnection</td>
+<td><a href="/cyber-truss/pr-preview/pr-139/model/open-questions/#does-an-intent-determine-one-set-of-workflows">Whether canonical execution is unique and composes</a></td>
+<td><strong>Partly.</strong> MCDT answers composition for monotone parts. Nothing yet shows a controller is one</td>
+</tr>
+<tr>
+<td>Nothing</td>
+<td>Intent, distillation, independent derivation, the leash</td>
+<td><strong>Not at all.</strong> See <a href="#what-mcdt-does-not-cover">What MCDT does not cover</a></td>
+</tr>
+</tbody>
+</table>
+<p>The antichain row is the one that matters most. The model arrived at “the join is over
+criteria, not states” from the observation that criteria rarely determine one state. MCDT
+arrived at the same structure from engineering design, where a requirement has many
+implementations and one set of minimal costs. The two got there separately.</p>
+<p>The row also has a limit. MCDT orders resources, so its antichain is a set of mutually
+incomparable best options. The model puts no order on states. It records the choice between
+settled states, and does not call them a front.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-order-independence-result">The order-independence result</h2><a class="sl-anchor-link" href="#the-order-independence-result"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The order-independence result”</span></a></div>
+<p>The <a href="/cyber-truss/pr-preview/pr-139/model/join/">Join</a> page shows that merging criteria in any order gives
+one result. That leaves out how the criteria are produced: each controller derives from
+what has reached it so far, so a different order feeds it a different partial join.</p>
+<p>Constraint propagation closes that gap. The model reads as a constraint problem: an
+artifact-set is a variable, a connection is a binary constraint, and a controller is a
+function that narrows its own set. Apt’s Chaotic Iteration Theorem, in
+<a href="https://arxiv.org/abs/cs/9811024"><em>The Essence of Constraint Propagation</em></a> (1998), after
+Cousot and Cousot, says that every fair order of such functions reaches the same least
+fixed point when three conditions hold:</p>
+<ul>
+<li><strong>Monotone.</strong> More criteria in never means fewer criteria out. This gives uniqueness.</li>
+<li><strong>Only adds.</strong> Each step keeps every criterion it was given (inflationary). This gives
+termination, and it matters because a run starts from the standing criteria rather than
+from nothing.</li>
+<li><strong>Finite.</strong> The criteria a run can derive form a finite set. Criteria are prose, so this
+is an assumption about how controllers derive.</li>
+</ul>
+<p>Apt also proves that every schedule of his generic worklist algorithm that terminates gives
+the same result. The run ledger is that algorithm, so
+<a href="/cyber-truss/pr-preview/pr-139/model/canonical-execution/#the-run-ledger-schedules-it-does-not-decide">the ledger schedules, it does not decide</a>
+is the theorem applied.</p>
+<p>The Confluence page states the result, its conditions, and what is inferred rather than
+read, in
+<a href="/cyber-truss/pr-preview/pr-139/model/confluence/#confluence-within-a-criteria-version">Confluence within a criteria version</a>.
+This page does not repeat it.</p>
+<p>The conditions are sufficient, not necessary. A step that breaks them removes the
+guarantee. It does not show that order changes the result.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="the-steps-that-break-the-conditions">The steps that break the conditions</h3><a class="sl-anchor-link" href="#the-steps-that-break-the-conditions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The steps that break the conditions”</span></a></div>
+<p>The model does not claim every step meets the conditions. It names the steps that break
+them and handles each one outside the theorem.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Which condition it breaks</th>
+<th>How the model handles it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Replacing or removing a standing criterion</td>
+<td>Only adds</td>
+<td>The <a href="/cyber-truss/pr-preview/pr-139/model/workflow/#leash">leash</a> stops the write for an approver, unless a pre-approval covers it</td>
+</tr>
+<tr>
+<td>Refusing an approval</td>
+<td>Only adds</td>
+<td>A <a href="/cyber-truss/pr-preview/pr-139/model/canonical-execution/#cycles-must-come-to-rest">major bump</a> to the run’s criteria, which withdraws the writes that rested on the refused criterion</td>
+</tr>
+<tr>
+<td>A conflict</td>
+<td>No state meets the criteria</td>
+<td>A <a href="/cyber-truss/pr-preview/pr-139/model/join/#conflict">recorded decision</a> settles which criterion stands, and starts a new version</td>
+</tr>
+<tr>
+<td>Distillation, reading a change for its intent</td>
+<td>There is no order on intents</td>
+<td><a href="/cyber-truss/pr-preview/pr-139/model/confluence/#two-ways-to-buy-it-and-why-one-is-impractical">Canonicalization</a>: one root intent is routed, so there is nothing for order to change</td>
+</tr>
+<tr>
+<td>A derivation that is not monotone</td>
+<td>Monotone</td>
+<td>Nothing in the leash catches it, because it only adds. The <a href="/cyber-truss/pr-preview/pr-139/model/controller/#the-handoff">handoff</a> makes monotone derivation a contract on the controller</td>
+</tr>
+</tbody>
+</table>
+<p>So confluence is the theorem within a criteria version, plus recorded decisions between
+versions. Two routes that cross a version boundary reach the same criteria because the same
+decisions are recorded, not because order stopped mattering.</p>
+<p>The shrink check in
+<a href="/cyber-truss/pr-preview/pr-139/model/canonical-execution/#cycles-must-come-to-rest">Cycles must come to rest</a>
+enforces the second condition with a lookup. Nothing enforces the first. A derivation that
+adds the wrong criteria grows the set like a right one.</p>
+<p>A small example shows why the first condition is needed on its own. Take two steps that
+each only add: <em>f</em> adds <em>a</em>, and <em>g</em> adds <em>b</em> only when <em>a</em> is absent. Run <em>f</em> first and the
+criteria settle at {<em>a</em>}. Run <em>g</em> first and they settle at {<em>a</em>, <em>b</em>}. Step <em>g</em> conditions
+on absence, which is the likely way a controller breaks the contract: “if the spec says
+nothing about X, assume Y.”</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="propagation-cannot-prove-a-conflict-absent">Propagation cannot prove a conflict absent</h3><a class="sl-anchor-link" href="#propagation-cannot-prove-a-conflict-absent"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Propagation cannot prove a conflict absent”</span></a></div>
+<p>Settled criteria do not mean a state exists. In constraint propagation, local consistency
+neither implies nor is implied by global consistency (Apt 1998, section 1.1). The
+<a href="/cyber-truss/pr-preview/pr-139/model/join/#conflict">Join</a> page applies this: a conflict that runs around a
+cycle of connections shows up only when the controllers write.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="human-on-the-loop-in-the-loop-at-the-non-monotone-steps">Human on the loop, in the loop at the non-monotone steps</h2><a class="sl-anchor-link" href="#human-on-the-loop-in-the-loop-at-the-non-monotone-steps"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Human on the loop, in the loop at the non-monotone steps”</span></a></div>
+<p>The phrase this section examines began as “MCDT in the loop, human on the loop.” No
+published source for it was found. Treat it as coined here.</p>
+<p>The standard terms come from autonomous weapons policy. In Human Rights Watch’s
+<a href="https://www.hrw.org/report/2012/11/19/losing-humanity/case-against-killer-robots"><em>Losing Humanity</em></a>
+(2012), a system with a person <em>in the loop</em> acts only on a person’s command. With a person
+<em>on the loop</em>, it acts under a person’s oversight, and the person can override it. With a
+person <em>out of the loop</em>, it acts with no human input.</p>
+<p>The CALM theorem says where a person has to stand. Hellerstein and Alvaro, in
+<a href="https://arxiv.org/abs/1901.01930"><em>Keeping CALM</em></a> (CACM 2020), prove that a computation
+has a consistent implementation without coordination if and only if it is monotone.
+Non-monotone steps need coordination. In this model the coordinator is a person, or a
+decision a person recorded, at a version boundary.</p>
+<p>That makes the slogan precise, and corrects it. The monotone work runs in the loop with no
+person. A person supervises it from outside. At a non-monotone step the write cannot go on
+without them, so for that branch they are <em>in</em> the loop, not on it.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Monotone and only adds?</th>
+<th>Who acts</th>
+<th>Position of the person</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Joining criteria at a controller</td>
+<td>Yes: set union</td>
+<td><code dir="auto">truss</code></td>
+<td>On the loop</td>
+</tr>
+<tr>
+<td>Scheduling the ledger, the oscillation lookup</td>
+<td>Yes: changes cost, never the result</td>
+<td><code dir="auto">truss</code></td>
+<td>On the loop</td>
+</tr>
+<tr>
+<td>A controller deriving criteria from intent</td>
+<td>Assumed, untested</td>
+<td>Agent</td>
+<td>On the loop. This is the unproven part</td>
+</tr>
+<tr>
+<td>Distillation</td>
+<td>No order exists</td>
+<td>Agent</td>
+<td>On the loop, outside any theorem</td>
+</tr>
+<tr>
+<td>An additive owned write whose criteria pass</td>
+<td>Yes</td>
+<td>Agent</td>
+<td>On the loop</td>
+</tr>
+<tr>
+<td>Replacing or removing a standing criterion</td>
+<td>No: takes a criterion away</td>
+<td>Approver</td>
+<td>In the loop, unless pre-approved</td>
+</tr>
+<tr>
+<td>A conflict</td>
+<td>Infeasible</td>
+<td>Approver</td>
+<td>In the loop: a decision</td>
+</tr>
+<tr>
+<td>An output write</td>
+<td>Cannot be undone</td>
+<td>Approver</td>
+<td>In the loop</td>
+</tr>
+</tbody>
+</table>
+<p>The accurate form: <strong>a person on the loop by default, and in it at every non-monotone
+step.</strong> <a href="/cyber-truss/pr-preview/pr-139/model/workflow/#leash">Pre-approval</a> moves a person from in to on for
+one run.</p>
+<p>The output write sits in the table for a different reason. It stops because it is
+permanent, which is a behavior-layer concern, not a monotonicity one. The theorem explains
+part of the leash, not all of it.</p>
+<p>Oversight from on the loop has a known weakness. Leins and Kaspersen, in
+<a href="https://carnegiecouncil.org/media/article/7-myths-of-using-the-term-human-on-the-loop"><em>7 Myths of Using the Term “Human on the Loop”</em></a>
+(Carnegie Council, 2021), argue that it degrades with speed, boredom, and gaps in
+information. That is why the model keeps blocking stops at the non-monotone writes rather
+than relying on a supervisor to notice them.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-mcdt-does-not-cover">What MCDT does not cover</h2><a class="sl-anchor-link" href="#what-mcdt-does-not-cover"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What MCDT does not cover”</span></a></div>
+<p>MCDT solves a design once, over maps it is given. The model runs continuously over a
+repository, and most of it falls outside the theory.</p>
+<ul>
+<li><strong>Intent.</strong> MCDT starts from a required functionality. It has no step that works out what
+a change is for.</li>
+<li><strong>Distillation.</strong> Reading a change back to its intent has no order to be monotone in.</li>
+<li><strong>Runs over time.</strong> MCDT has no persistent state, no versions, no people who answer at
+different speeds, and no branches that settle separately.</li>
+<li><strong>Approval.</strong> Nothing in MCDT stops for a person or records a decision.</li>
+</ul>
+<p>Its guarantees also assume each node is a known monotone map. Carlone and Pinciroli, in
+<a href="https://arxiv.org/abs/1902.05880"><em>Robot Co-design: Beyond the Monotone Case</em></a> (ICRA 2019),
+note that MCDT requires every relation between functionality and resources to be monotone.
+Real design spaces leave that case. In this model, whether a controller is even a function
+is <a href="/cyber-truss/pr-preview/pr-139/model/open-questions/#do-controllers-derive-the-same-criteria-from-one-intent">open</a>.
+Until that is answered, every guarantee borrowed from MCDT here is conditional.</p>
+<p>A wrong model fails the same way in both. An MCDT solver converges with confidence on a
+design the model got wrong. A wrong workflow normalizes every entry point onto the same
+wrong place. MCDT offers no protection against it.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="why-its-tooling-is-not-adopted">Why its tooling is not adopted</h2><a class="sl-anchor-link" href="#why-its-tooling-is-not-adopted"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Why its tooling is not adopted”</span></a></div>
+<p>The model’s lattice is a powerset of criteria. Its join is set union, and checking
+feasibility needs union and a lookup, not a solver. MCDT’s solvers exist for numeric
+resource spaces, which the model does not have.</p>
+<p>The reference tooling also shows no sign of maintenance. In November 2026 PyMCDP’s project
+site served an expired certificate, its main repository returned 404, and the only copy
+found was a <a href="https://github.com/fgolemo/mcdp">2017 fork</a>. An independent library,
+<a href="https://github.com/cbriat/codesign-mcdp">codesign-mcdp</a>, appeared in 2026.</p>
+<p>The decision is cheap to revisit. If the ledger starts optimizing cost, such as tokens or
+wall time, quantale-enriched co-design is the matching theory
+(<a href="https://arxiv.org/abs/2603.29921">Riess et al., 2026</a>).</p>
+</div><footer class="sl-flex" data-astro-cid-efxsuprc><div class="meta sl-flex" data-astro-cid-efxsuprc><a href="https://github.com/cyberuni/cyber-truss/edit/main/apps/web/src/content/docs/model/relationship-to-co-design.md" class="sl-flex print:hidden" data-astro-cid-tnkhza22><svg data-astro-cid-tnkhza22="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-iqmuvzho><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-nak2wkuc><a href="/cyber-truss/pr-preview/pr-139/model/relationship-to-sdd/" rel="prev" data-astro-cid-nak2wkuc><svg data-astro-cid-nak2wkuc="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-iqmuvzho><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-nak2wkuc>Previous<br data-astro-cid-nak2wkuc><span class="link-title" data-astro-cid-nak2wkuc>Relationship to SDD</span></span></a><a href="/cyber-truss/pr-preview/pr-139/model/workflows/" rel="next" data-astro-cid-nak2wkuc><svg data-astro-cid-nak2wkuc="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-iqmuvzho><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-nak2wkuc>Next<br data-astro-cid-nak2wkuc><span class="link-title" data-astro-cid-nak2wkuc>The catalog</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

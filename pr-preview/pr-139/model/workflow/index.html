@@ -1,0 +1,355 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-uyvirqgf><head><meta name="robots" content="noindex"><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Workflow | cyber-truss</title><link rel="canonical" href="https://cyberuni.github.io/cyber-truss/pr-preview/pr-139/model/workflow/"/><link rel="sitemap" href="/cyber-truss/pr-preview/pr-139/sitemap-index.xml"/><link rel="shortcut icon" href="/cyber-truss/pr-preview/pr-139/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.2"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Workflow"/><meta property="og:type" content="article"/><meta property="og:url" content="https://cyberuni.github.io/cyber-truss/pr-preview/pr-139/model/workflow/"/><meta property="og:locale" content="en"/><meta property="og:description" content="What a workflow declares, the three roles a set can hold in it, and how a change finds the workflows it needs"/><meta property="og:site_name" content="cyber-truss"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="What a workflow declares, the three roles a set can hold in it, and how a change finds the workflows it needs"/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/cyber-truss/pr-preview/pr-139/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/cyber-truss/pr-preview/pr-139/_astro/common.B4h8POVc.css"><style>@layer starlight.components.icon{svg[data-astro-cid-iqmuvzho]{color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em;overflow:visible}}
+</style><script type="module" src="/cyber-truss/pr-preview/pr-139/_astro/page.BBhK4Yit.js"></script></head><body data-astro-cid-uyvirqgf><a class="sl-skip-link" href="#_top" data-astro-cid-hur4pwlc>Skip to content</a><div class="page sl-flex" data-astro-cid-m77r4gsr><header class="header" data-astro-cid-m77r4gsr><div class="header" data-astro-cid-x6op6rp2><div class="title-wrapper sl-flex" data-astro-cid-x6op6rp2><a href="/cyber-truss/pr-preview/pr-139/" class="site-title sl-flex" data-astro-cid-qzxmzner><span translate="no" data-astro-cid-qzxmzner>cyber-truss</span></a></div><div class="sl-flex print:hidden" data-astro-cid-x6op6rp2><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-scq4adyr="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-scq4adyr><svg data-astro-cid-scq4adyr="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-scq4adyr>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-scq4adyr><kbd data-astro-cid-scq4adyr>Ctrl</kbd><kbd data-astro-cid-scq4adyr>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-scq4adyr><div class="dialog-frame sl-flex" data-astro-cid-scq4adyr><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-scq4adyr>Cancel</button><div class="search-container" data-astro-cid-scq4adyr><div id="starlight__search" data-astro-cid-scq4adyr></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/cyber-truss/pr-preview/pr-139/_astro/Search.astro_astro_type_script_index_0_lang.MoRbHvNA.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-x6op6rp2><div class="sl-flex social-icons" data-astro-cid-x6op6rp2><a href="https://github.com/cyberuni/cyber-truss" rel="me" class="sl-flex" data-astro-cid-2iocpsms><span class="sr-only" data-astro-cid-2iocpsms>GitHub</span><svg data-astro-cid-2iocpsms="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-7alxyjxe="true"><label style="--sl-select-width: 6.25em" data-astro-cid-qjbtp5ty><span class="sr-only" data-astro-cid-qjbtp5ty>Select theme</span><span class="icon label-icon" data-astro-cid-qjbtp5ty><svg class="sl-theme-icon-dark" data-astro-cid-7alxyjxe="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-7alxyjxe="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-7alxyjxe="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-qjbtp5ty><option value="dark" data-astro-cid-qjbtp5ty>Dark</option><option value="light" data-astro-cid-qjbtp5ty>Light</option><option value="auto" selected data-astro-cid-qjbtp5ty>Auto</option></select><svg class="icon caret" data-astro-cid-qjbtp5ty="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e));function r(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){document.querySelectorAll(`starlight-theme-select select`).forEach(t=>{t.value=e}),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{constructor(){super(),a(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&a(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,o);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-m77r4gsr><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-eflopthf><svg class="open-menu" data-astro-cid-eflopthf="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-eflopthf="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-eflopthf>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-m77r4gsr="true"><div class="sidebar-content sl-flex" data-astro-cid-m77r4gsr><sl-sidebar-state-persist data-hash="197kfsd" data-astro-cid-32p3bq3t="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-o5vjqoq4><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/what-is-cyber-truss/" class="large" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>What is cyber-truss</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/getting-started/" class="large" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Getting Started</span></a></li><li data-astro-cid-o5vjqoq4><details open data-astro-cid-o5vjqoq4><summary data-astro-cid-o5vjqoq4><span class="group-label" data-astro-cid-o5vjqoq4><span class="large" data-astro-cid-o5vjqoq4>The lattice model</span></span><svg class="caret" data-astro-cid-o5vjqoq4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-iqmuvzho><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-o5vjqoq4><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/lattice/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>The lattice</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Model overview</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/artifact-sets/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Artifact-sets</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/specification/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Specification</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/connections/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Connections</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/join/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Join</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/workflow/" aria-current="page" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Workflow</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/controller/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Controller</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/declaration/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Declaration</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/confluence/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Confluence</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/canonical-execution/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Canonical execution</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/layers/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Three layers</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/relationship-to-sdd/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Relationship to SDD</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/relationship-to-co-design/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Relationship to co-design theory</span></a></li><li data-astro-cid-o5vjqoq4><details open data-astro-cid-o5vjqoq4><summary data-astro-cid-o5vjqoq4><span class="group-label" data-astro-cid-o5vjqoq4><span class="large" data-astro-cid-o5vjqoq4>Formal workflows</span></span><svg class="caret" data-astro-cid-o5vjqoq4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-iqmuvzho><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-o5vjqoq4><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/workflows/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>The catalog</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/workflows/waterfall/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Waterfall in the model</span></a></li></ul></details></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/open-questions/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Open questions</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/model/glossary/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Glossary</span></a></li></ul></details></li><li data-astro-cid-o5vjqoq4><details open data-astro-cid-o5vjqoq4><summary data-astro-cid-o5vjqoq4><span class="group-label" data-astro-cid-o5vjqoq4><span class="large" data-astro-cid-o5vjqoq4>Examples</span></span><svg class="caret" data-astro-cid-o5vjqoq4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-iqmuvzho><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-o5vjqoq4><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/examples/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Overview</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/examples/software-bug-fix/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Bug fixed directly in code</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/examples/component-library-bug-fix/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Bug fixed in a component library</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/examples/fiction-plot-twist/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Twist written mid-draft</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/examples/stock-trade-without-thesis/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Trade placed before its thesis</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/examples/marketing-campaign-headline/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Ad rewritten mid-campaign</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/examples/insulin-double-check/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Insulin double check narrowed</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/examples/aviation-blade-limit/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Blade limit found on the night shift</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/examples/design-token-border/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Two workflows read one border</span></a></li><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/examples/golden-eval-corpus/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>Golden eval corpus declared as a set</span></a></li></ul></details></li><li data-astro-cid-o5vjqoq4><details open data-astro-cid-o5vjqoq4><summary data-astro-cid-o5vjqoq4><span class="group-label" data-astro-cid-o5vjqoq4><span class="large" data-astro-cid-o5vjqoq4>CLI</span></span><svg class="caret" data-astro-cid-o5vjqoq4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-iqmuvzho><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-o5vjqoq4><li data-astro-cid-o5vjqoq4><a href="/cyber-truss/pr-preview/pr-139/cli/" data-astro-cid-o5vjqoq4><span data-astro-cid-o5vjqoq4>CLI</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-u5q64cse><div class="social-icons" data-astro-cid-u5q64cse><a href="https://github.com/cyberuni/cyber-truss" rel="me" class="sl-flex" data-astro-cid-2iocpsms><span class="sr-only" data-astro-cid-2iocpsms>GitHub</span><svg data-astro-cid-2iocpsms="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-7alxyjxe="true"><label style="--sl-select-width: 6.25em" data-astro-cid-qjbtp5ty><span class="sr-only" data-astro-cid-qjbtp5ty>Select theme</span><span class="icon label-icon" data-astro-cid-qjbtp5ty><svg class="sl-theme-icon-dark" data-astro-cid-7alxyjxe="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-7alxyjxe="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-7alxyjxe="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-qjbtp5ty><option value="dark" data-astro-cid-qjbtp5ty>Dark</option><option value="light" data-astro-cid-qjbtp5ty>Light</option><option value="auto" selected data-astro-cid-qjbtp5ty>Auto</option></select><svg class="icon caret" data-astro-cid-qjbtp5ty="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-iqmuvzho><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-m77r4gsr><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-uvj7xeht><aside class="right-sidebar-container print:hidden" data-astro-cid-uvj7xeht><div class="right-sidebar" data-astro-cid-uvj7xeht><div class="lg:sl-hidden" data-astro-cid-au4jmlnm><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-jujcuabj="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-jujcuabj><details id="starlight__mobile-toc" data-astro-cid-jujcuabj><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-jujcuabj><span class="toggle sl-flex" data-astro-cid-jujcuabj>On this page<svg class="caret" data-astro-cid-jujcuabj="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-iqmuvzho><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-jujcuabj></span></summary><div class="dropdown" data-astro-cid-jujcuabj><ul class="isMobile" style="--depth: 0;" data-astro-cid-k2fheqzr><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#_top" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#what-a-workflow-declares" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>What a workflow declares</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#three-roles" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>Three roles</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#direction-lives-in-the-workflow" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>Direction lives in the workflow</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#every-workflow-over-the-set-picks-the-change-up" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>Every workflow over the set picks the change up</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#what-a-workflow-reads" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>What a workflow reads</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#how-workflows-are-selected" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>How workflows are selected</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#a-replay-starts-at-the-highest-affected-set" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>A replay starts at the highest affected set</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#leash" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>Leash</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#workflow-and-controller" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>Workflow and controller</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/cyber-truss/pr-preview/pr-139/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-au4jmlnm><div class="sl-container" data-astro-cid-au4jmlnm><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-k2fheqzr><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#_top" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#what-a-workflow-declares" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>What a workflow declares</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#three-roles" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>Three roles</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#direction-lives-in-the-workflow" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>Direction lives in the workflow</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#every-workflow-over-the-set-picks-the-change-up" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>Every workflow over the set picks the change up</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#what-a-workflow-reads" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>What a workflow reads</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#how-workflows-are-selected" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>How workflows are selected</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#a-replay-starts-at-the-highest-affected-set" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>A replay starts at the highest affected set</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#leash" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>Leash</span></a></li><li style="--depth: 0;" data-astro-cid-k2fheqzr><a href="#workflow-and-controller" style="--depth: 0;" data-astro-cid-k2fheqzr><span style="--depth: 0;" data-astro-cid-k2fheqzr>Workflow and controller</span></a></li></ul></nav></starlight-toc><script type="module" src="/cyber-truss/pr-preview/pr-139/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-uvj7xeht><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-uyvirqgf><div class="content-panel" data-astro-cid-7ww3otsn><div class="sl-container" data-astro-cid-7ww3otsn><h1 id="_top" data-astro-cid-uvbxowcm>Workflow</h1></div></div><div class="content-panel" data-astro-cid-7ww3otsn><div class="sl-container" data-astro-cid-7ww3otsn><div class="sl-markdown-content"><aside aria-label="Design, not implementation" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg>Design, not implementation</p><div class="starlight-aside__content"><p>Nothing described here is built. See <a href="/cyber-truss/pr-preview/pr-139/model/">the model overview</a>.</p></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-a-workflow-declares">What a workflow declares</h2><a class="sl-anchor-link" href="#what-a-workflow-declares"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What a workflow declares”</span></a></div>
+<p>A workflow is a named policy over the lattice. It declares six things.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>What it fixes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Span</td>
+<td>The artifact-sets the workflow covers</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td>For each set in the span, whether it is an input, owned, or an output</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>The connections between those sets that the workflow traverses</td>
+</tr>
+<tr>
+<td>Discharge</td>
+<td>Where strain on a crossing must be resolved</td>
+</tr>
+<tr>
+<td>Strain policy</td>
+<td>How much strain of each kind may be carried across each crossing</td>
+</tr>
+<tr>
+<td>Leash</td>
+<td>Which writes an agent may make without a person’s approval</td>
+</tr>
+</tbody>
+</table>
+<p>Span, shape, discharge, and strain policy came out of expressing staged processes, and the
+<a href="/cyber-truss/pr-preview/pr-139/model/workflows/">workflow catalog</a> tests them against eight fields. Roles
+and leash came from the examples, where a workflow without them could rewrite the evidence
+it is judged against, or make an irreversible write nobody approved.</p>
+<p>A workflow adds no mechanism of its own. It is a parameterisation of
+<a href="/cyber-truss/pr-preview/pr-139/model/artifact-sets/">artifact-sets</a>,
+<a href="/cyber-truss/pr-preview/pr-139/model/connections/">connections</a>, discharge, and
+<a href="/cyber-truss/pr-preview/pr-139/model/connections/#kinds-of-strain">strain</a>.</p>
+<p><strong>Status: Settled</strong> that a workflow declares these six. <strong>Thesis</strong>, argued on the catalog
+page, that nothing further is needed.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="three-roles">Three roles</h2><a class="sl-anchor-link" href="#three-roles"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Three roles”</span></a></div>
+<p>Each set in a workflow’s span holds one role.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>The workflow may</th>
+<th>What sets it apart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Input</strong></td>
+<td>read</td>
+<td>Never written by this workflow</td>
+</tr>
+<tr>
+<td><strong>Owned</strong></td>
+<td>read and write</td>
+<td>Held in a state the workflow can revise in place</td>
+</tr>
+<tr>
+<td><strong>Output</strong></td>
+<td>write</td>
+<td>Emitted. It cannot be revised, only superseded by a later emission</td>
+</tr>
+</tbody>
+</table>
+<p>Docs update reads <code dir="auto">{spec}</code> and owns <code dir="auto">{user docs}</code>. Feature delivery owns <code dir="auto">{PRD}</code>, <code dir="auto">{spec}</code>,
+and <code dir="auto">{code, test}</code>, and has no output. Release reads <code dir="auto">{code, test}</code>, owns <code dir="auto">{changelog}</code>,
+and outputs <code dir="auto">{published package}</code>. A published version cannot be edited. The only way
+forward is the next version.</p>
+<p><strong>Strain on an output is cleared by a superseding emission, never by a rewrite.</strong> Until
+the next emission exists, the strain is held as
+<a href="/cyber-truss/pr-preview/pr-139/model/connections/#obligation">obligation</a>. The
+<a href="/cyber-truss/pr-preview/pr-139/examples/stock-trade-without-thesis/">trading example</a> meets this with broker
+orders, which cannot be undone, only offset by a new order.</p>
+<p><strong>Status: Settled.</strong></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="direction-lives-in-the-workflow">Direction lives in the workflow</h2><a class="sl-anchor-link" href="#direction-lives-in-the-workflow"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Direction lives in the workflow”</span></a></div>
+<p>A connection is undirected. A workflow is not. Its roles fix which end of each connection
+it reads and which end it writes.</p>
+<p><strong>A workflow never writes its inputs.</strong> A thesis-first trade that reads <code dir="auto">{market data}</code> and
+owns <code dir="auto">{theses}</code> restores a strained connection by revising the thesis. It cannot restore it
+by rewriting the data to fit the thesis.</p>
+<p>Roles are not the starting point. Feature delivery starts at <code dir="auto">{PRD}</code> and owns it. A
+workflow can have no inputs at all.</p>
+<p>This settles which end of a connection is the specification, per workflow. The
+<a href="/cyber-truss/pr-preview/pr-139/model/specification/#specifies-is-a-relation-not-a-layer">per-edge roles</a>
+allow either reading on an edge such as <code dir="auto">{API docs}</code> to <code dir="auto">{code, test}</code>, and the choice
+decides the settled state. A workflow that reads the code and owns the docs documents what
+the code does. A workflow that reads the docs and owns the code uses the docs to plan the
+API before it is built. Both are legitimate. A team declares the one it means.</p>
+<p>Level suggests the default. The API reference describes the code’s exported props, at the
+same level as the code, and a set that describes another at its level reads that set’s
+expression. A set above another, such as a spec above the code, is reached through intent
+instead, because
+<a href="/cyber-truss/pr-preview/pr-139/model/canonical-execution/#expression-stays-with-the-source">expression stays with the source</a>.</p>
+<p>A team may declare both directions on an edge between revisable sets, as fiction does with
+drafting and reverse outlining. Then neither side guards the other, and that is correct: the
+declaration says both may lead. <strong>A contract lives at an output.</strong> A published package cannot
+be revised, only superseded, so that is where a breaking change is irreversible and where
+approval and a breaking-change convention guard it. An edge between two sets that can both be
+revised is not a contract, whichever way it is declared.</p>
+<p>So direction has two sources, and the connection is neither: where the change landed, and
+the workflow that restores the relation.</p>
+<p><strong>Status: Settled</strong> that direction lives in the workflow. <strong>Thesis</strong> that level suggests the
+default and that contracts live at outputs.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="every-workflow-over-the-set-picks-the-change-up">Every workflow over the set picks the change up</h2><a class="sl-anchor-link" href="#every-workflow-over-the-set-picks-the-change-up"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Every workflow over the set picks the change up”</span></a></div>
+<p>A change lands in a set. Every workflow that declares a role for that set picks it up. It
+reads the change within its own span, induces the intent, and runs under that intent. The
+lookup is over declarations, and it is not a judgement.</p>
+<p>Where the set sits in the workflow decides where the run starts. If the set is where this
+workflow starts, the workflow runs forward from there. Otherwise the workflow derives the
+set, and the change skipped that derivation. It asks the controllers above the set, nearest
+first, and replays from the highest affected one.</p>
+<p>When feature delivery amends <code dir="auto">{spec}</code>, docs update picks the change up because <code dir="auto">{spec}</code> is
+where docs update starts. Nothing has to notice the docs going stale first.</p>
+<p>Being picked up is not being used. A workflow that finds nothing in the change abstains.</p>
+<p>A set can be derived by several workflows. In the
+<a href="/cyber-truss/pr-preview/pr-139/examples/software-bug-fix/">bug-fix example</a>, <code dir="auto">{code, test}</code> is written by
+feature delivery and by design implementation, so a change to the code is picked up by both.
+A set no workflow declares is picked up by nothing, and a change there reaches no workflow at
+all.</p>
+<p><a href="/cyber-truss/pr-preview/pr-139/cli/#truss-select"><code dir="auto">truss select</code></a> runs this lookup for a change and reports
+such a set as a gap.</p>
+<p><strong>Status: Thesis.</strong></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-a-workflow-reads">What a workflow reads</h2><a class="sl-anchor-link" href="#what-a-workflow-reads"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What a workflow reads”</span></a></div>
+<p>A workflow is triggered by a change or by a routed job. A change it
+<a href="/cyber-truss/pr-preview/pr-139/model/canonical-execution/#distillation-reads-within-one-workflow">distills</a>
+within its own span. A routed job carries the root intent and references to the affected set’s criteria,
+and the workflow reads them within its span without distilling a new intent, because
+<a href="/cyber-truss/pr-preview/pr-139/model/canonical-execution/#controllers-answer-for-their-own-sets">only a change is distilled</a>.
+A routed job carries no expression, so it always asks the controllers above.</p>
+<p>For a change, what the workflow does next depends on the role the changed set holds in it.</p>
+<ul>
+<li><strong>The changed set is an input.</strong> The workflow reads the change, including the diff. It
+describes that set or depends on it, so the expression is what it needs. It runs from the
+changed set downward, and nothing above the changed set is asked.</li>
+<li><strong>The changed set is owned or an output.</strong> The workflow hands its intent to the
+controllers above the set, and they never see the change. The change reaches a controller
+once, at <a href="/cyber-truss/pr-preview/pr-139/model/canonical-execution/#reconciling-at-the-source">reconciliation</a>,
+where it is checked against criteria derived without it.</li>
+</ul>
+<p>An input that is not a specification states no intent. Release reads <code dir="auto">{code, test}</code> and
+owns <code dir="auto">{changelog}</code>, and a changelog entry has to say why the code changed. The change’s
+<a href="/cyber-truss/pr-preview/pr-139/model/canonical-execution/#replay-output-must-not-re-trigger-replay">provenance marker</a>
+names its run, and the run records its intent, so release looks the intent up. That is a
+lookup, not a second distillation.</p>
+<p><strong>Status: Thesis.</strong> It replaced a rule that a workflow never reads a change in a set it owns.
+That rule protected the independence of the check, and the controllers above the source now
+protect it by deriving the criteria without the change.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="how-workflows-are-selected">How workflows are selected</h2><a class="sl-anchor-link" href="#how-workflows-are-selected"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “How workflows are selected”</span></a></div>
+<p>Selection yields every workflow that applies. There is no single global workflow with one
+starting point, and a change rarely needs only one.</p>
+<ol>
+<li><strong>Look up the workflows.</strong> A change lands in one or more artifact-sets. Selection takes
+every workflow that declares a role for any set the change touched, whatever that role
+is. The declarations answer it. Nothing here is a judgement, and nothing is filtered yet.</li>
+<li><strong>Distill.</strong> Each selected workflow states what the change is for within its own span, or
+abstains. The intent belongs to the workflow, not to the change. A border width altered
+in the code yields no intent to a delivery workflow that reads the change as cosmetic,
+and yields <em>bring this control’s emphasis into line</em> to a design workflow whose span
+reaches the mockups. Two workflows stating different intents over one change is the
+mechanism working, not a disagreement to settle.</li>
+<li><strong>Ask upward.</strong> A workflow that starts at the source runs forward from it and asks
+nothing. A workflow that derives the source asks the controllers above it, nearest first,
+whether their sets hold the criteria its intent implies. A set too coarse to hold them
+passes the question up, and asking stops at the first set that holds. A workflow for
+which every set asked holds, and whose source meets its criteria at reconciliation, has
+nothing to replay.</li>
+<li><strong>Route what the workflow cannot write.</strong> An affected set that is the workflow’s input is
+routed to every workflow that owns or outputs it, carrying the root intent unchanged and
+references to the affected set’s criteria. Each reads them within its span, then asks upward in its own
+shape or abstains. Nothing picks one owner.</li>
+<li><strong>Schedule.</strong> Every job goes to the
+<a href="/cyber-truss/pr-preview/pr-139/model/canonical-execution/#the-run-ledger-schedules-it-does-not-decide">run ledger</a>,
+which collects the intents addressed to each set and hands them to its controller together.
+A job whose input has a pending writer may wait, as the workflow’s strain policy says.
+The source counts as settled, so a job that reads it never waits on the
+reconciliation at it.</li>
+<li><strong>Raise what nothing can restore.</strong> An affected set that no declared workflow owns or
+outputs cannot be cleared by any run. It is raised as an obligation against that set. It
+also means the declarations have a gap: the team needs a workflow it has not declared.</li>
+</ol>
+<p>The lookup is cheap and running a workflow is costly, which is why step 3 filters. A
+refactor inside <code dir="auto">{code, test, stories}</code> is picked up by the mission loop, because the loop
+derives the code. The refactor’s intent says behaviour is unchanged, the
+spec’s controller answers that the spec holds it, and the loop replays nothing. Routing
+every change through the longest path would reintroduce exactly the ceremony the model
+removes.</p>
+<p>Selection is not decided once, up front. A replay changes artifacts, those changes are picked
+up by the workflows over the sets they land in, and further workflows are selected. Reach is
+discovered by propagation rather than predicted, because predicting reach is the step people
+fail at today.</p>
+<p>Plural selection moves the confluence question rather than removing it. Canonicalization
+now needs two things: an intent must pick out one set of workflows, and the set’s results
+must settle in a state that meets the same criteria whatever order they run in. The second
+is a composition obligation that a single workflow never carried. Criteria combine by
+<a href="/cyber-truss/pr-preview/pr-139/model/join/">join</a>, which cannot depend on order, and a conflict with no
+usable join is settled by a recorded decision. How runs that disagree come to rest is in
+<a href="/cyber-truss/pr-preview/pr-139/model/canonical-execution/#cycles-must-come-to-rest">Cycles must come to rest</a>.</p>
+<p><strong>Status: Settled</strong> that selection is plural, found by lookups over roles, and extended by
+propagation. <strong>Thesis</strong> on the six steps. <strong>Open</strong>, and load-bearing: whether the set is
+unique. See
+<a href="/cyber-truss/pr-preview/pr-139/model/open-questions/#does-an-intent-determine-one-set-of-workflows">Open questions</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="a-replay-starts-at-the-highest-affected-set">A replay starts at the highest affected set</h2><a class="sl-anchor-link" href="#a-replay-starts-at-the-highest-affected-set"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “A replay starts at the highest affected set”</span></a></div>
+<p>A workflow replays from the highest set in its shape that the intent affects, not from its
+declared start. At each set on the way down, the set’s controller writes to meet the
+criteria arriving from above, and a set too coarse to hold them passes through.</p>
+<p>Feature delivery spans <code dir="auto">{PRD}</code>, <code dir="auto">{spec}</code>, and <code dir="auto">{code, test}</code>. A pagination fix lands in the
+code. The spec’s controller answers that the spec lacks the round-up rule, and the PRD’s
+controller answers that the PRD is too coarse to hold it. The replay starts at <code dir="auto">{spec}</code>.</p>
+<p>An earlier rule started every replay at the declared start, so that no node had to be
+predicted. That reasoning was about predicting reach across the whole system. Finding the
+highest affected set within one workflow is a local question, and the controller of each set
+answers it for its own set, which is the same judgement a pass-through visit made.</p>
+<p><strong>Status: Thesis.</strong></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="leash">Leash</h2><a class="sl-anchor-link" href="#leash"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Leash”</span></a></div>
+<p>A workflow’s leash says which writes an agent may make without asking a person. The roles
+set the defaults.</p>
+<ul>
+<li><strong>Owned writes proceed when the criteria pass</strong>, provided they do not contradict the set’s
+standing specification. The criteria were frozen before the replay, and they are the
+check.</li>
+<li><strong>A write that contradicts the set’s standing specification needs approval.</strong> Criteria
+derived from an intent always pass that intent, so passing them cannot be what lets a
+change of direction through. The set’s controller compares the write with the
+<a href="/cyber-truss/pr-preview/pr-139/model/specification/#criteria-are-authored-through-use-cases">standing specification</a>,
+its use cases, graph, and criteria as they stood before the run, and says whether the write
+removes or reverses any of them. A write that only adds proceeds. This covers a
+<a href="/cyber-truss/pr-preview/pr-139/model/join/#replacing-a-criterion-is-not-a-join">replacement</a>, and it is
+checked at every write to the set, whichever workflow contributed, so a downstream writer
+that asked nothing is checked too.</li>
+<li><strong>Output writes need approval.</strong> An emission cannot be revised, so a mistake there is
+permanent.</li>
+<li><strong>The comparison sets a floor.</strong> A builder outcome, a match or a filled hole, may proceed.
+An architect outcome, <em>change course</em>, and an oracle outcome, <em>stop</em>, go to a person
+whatever the role. See
+<a href="/cyber-truss/pr-preview/pr-139/model/canonical-execution/#reading-the-comparison">Reading the comparison</a>.</li>
+<li><strong>Confidence only tightens.</strong> An agent unsure of a write asks, even where the leash lets it
+proceed. An agent sure of a write never passes a leash that requires approval.
+Self-reported confidence is the signal easiest to get wrong, so it never grants autonomy.</li>
+<li><strong>An approver can pre-approve.</strong> At the start of a run, or at any stop, an approver may
+widen the leash for the rest of the run, up to approving every workflow gate in it. Writes
+the pre-approval covers then proceed without a stop, provided their criteria pass. This is
+how one decision covers the writes that carry it out: the approver who accepts a reversed
+rule at the spec can pre-approve the docs and mockups that follow it, instead of being asked
+again at each set. A pre-approval never passes a failed criterion, and it does not override
+confidence, so an agent unsure of a write still asks. SDD sets the same thing at run start
+as its run-level leash, from none to all gates.</li>
+</ul>
+<p>The stops do not all stop for one reason. The ones at the criteria, a replacement, a
+removal, or a conflict between workflows, are the steps that take a criterion away. While
+criteria only grow, a run reaches the same criteria whatever order its steps run in (see
+<a href="/cyber-truss/pr-preview/pr-139/model/confluence/#confluence-within-a-criteria-version">Confluence within a criteria version</a>).
+Taking one away breaks that, so a person or a recorded decision settles each of those
+points. An output write stops because it is permanent, and the architect
+and oracle floor stops because the comparison found something a passing criterion does not
+cover. Those stops would stand even if every step were monotone.</p>
+<p>Approval comes from an <strong>approver</strong>, a person allowed to approve for the system. Any approver
+may approve a stop in any workflow. Which people may approve which workflow is permission
+management, and it is left out of the first version: for now an approver can approve, and
+pre-approve, every workflow gate. Approvers are not declared per set, and
+nothing picks one person per artifact-set. For a solo developer or a solo author the approver
+is also the person who made the change, and that is accepted.</p>
+<p>A team may also loosen a default per set for every run, for example letting an agent emit to
+a staging channel. Pre-approval is the narrower tool: it widens the leash for one run, so a
+set whose stop is sometimes the only check keeps it by default.</p>
+<p>An approval is a decision. It is recorded like one, and like any decision only a person can
+reverse it (<a href="/cyber-truss/pr-preview/pr-139/model/canonical-execution/#cycles-must-come-to-rest">rule 4</a>).
+It creates no version of the run’s criteria. The run derived the approved criterion into
+version 1 from the intent, so the approval confirms what the run already holds. What it
+changes is the standing specification: approving a replacement is a major bump there,
+recorded in the append-only history. A refusal is not symmetric with it. It keeps the
+criterion that version 1 replaced, which changes the run’s criteria, so it is a major bump
+to the run, and writes already judged against the refused criterion are judged again.</p>
+<p><strong>Status: Thesis</strong> on the defaults, and the contradiction default is expensive to change: it
+is the line between autonomy and ceremony for every set. <strong>Settled</strong> that confidence only
+tightens, and that an approval bumps the standing specification while a refusal bumps the
+run. <strong>Deferred:</strong> a different approver per workflow. The leash sees only what the declared connections
+bring to a set; a missing connection is found
+<a href="/cyber-truss/pr-preview/pr-139/model/connections/#a-missing-connection-is-found-outside-the-run">outside the run</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="workflow-and-controller">Workflow and controller</h2><a class="sl-anchor-link" href="#workflow-and-controller"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Workflow and controller”</span></a></div>
+<p>A workflow works between sets. It decides what the change is for and which sets must move,
+and hands each set’s controller the intent. The controller turns the intent into criteria
+for its set. The set’s
+<a href="/cyber-truss/pr-preview/pr-139/model/controller/">controller</a> works within the set, and decides whether
+the set holds those criteria and how it comes to meet them.</p>
+<p><strong>Status: Thesis.</strong> The handoff is on the Controller page.</p>
+</div><footer class="sl-flex" data-astro-cid-efxsuprc><div class="meta sl-flex" data-astro-cid-efxsuprc><a href="https://github.com/cyberuni/cyber-truss/edit/main/apps/web/src/content/docs/model/workflow.md" class="sl-flex print:hidden" data-astro-cid-tnkhza22><svg data-astro-cid-tnkhza22="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-iqmuvzho><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-nak2wkuc><a href="/cyber-truss/pr-preview/pr-139/model/join/" rel="prev" data-astro-cid-nak2wkuc><svg data-astro-cid-nak2wkuc="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-iqmuvzho><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-nak2wkuc>Previous<br data-astro-cid-nak2wkuc><span class="link-title" data-astro-cid-nak2wkuc>Join</span></span></a><a href="/cyber-truss/pr-preview/pr-139/model/controller/" rel="next" data-astro-cid-nak2wkuc><svg data-astro-cid-nak2wkuc="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-iqmuvzho><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-nak2wkuc>Next<br data-astro-cid-nak2wkuc><span class="link-title" data-astro-cid-nak2wkuc>Controller</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
